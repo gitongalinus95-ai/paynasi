@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link, useLocalSearchParams } from 'expo-router';
 import {
   AlertTriangle, ArrowLeft, Check, CheckCircle2, ChevronRight, CircleSlash, Clock3, Copy,
@@ -16,6 +16,7 @@ import { Modal } from '@/components/ui/Modal';
 import { LoadingScreen } from '@/components/Gates';
 import { formatDateTime, formatKES } from '@/lib/format';
 import { instructionsFor, payUrl } from '@/lib/qr';
+import { dialMpesaUssd, MpesaOpenResult, openMpesaApp } from '@/lib/mpesa';
 import { copyText } from '@/lib/share';
 import { printDemoReceipt } from '@/lib/exports';
 import { METHOD_LABELS, PaymentMethod, Transaction } from '@/lib/types';
@@ -52,8 +53,23 @@ export default function CustomerPayScreen() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [paidNotice, setPaidNotice] = useState(false);
+  const [handoff, setHandoff] = useState<MpesaOpenResult | null>(null);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [simOpen, setSimOpen] = useState(false);
+  const autoTried = useRef(false);
+
+  const qrMode = qr?.mode;
+  useEffect(() => {
+    if (autoTried.current) return;
+    if (!hydrated || !qr || qrMode !== 'real') return;
+    autoTried.current = true;
+    // After scanning a real merchant QR, hand the customer over to the M-Pesa
+    // app on their phone. On desktop this stays on the page (result 'manual').
+    openMpesaApp().then((result) => {
+      setHandoff(result);
+      if (result !== 'manual') setPaidNotice(true);
+    }).catch(() => {});
+  }, [hydrated, qr, qrMode]);
 
   if (!hydrated) {
     return <View style={styles.page}><LoadingScreen /></View>;
@@ -118,18 +134,19 @@ export default function CustomerPayScreen() {
     notify(ok ? 'Payment details copied.' : 'Copy not available — select the text manually.');
   };
 
-  const dialMpesa = async () => {
-    const code = '*334%23';
-    if (Platform.OS === 'web') {
-      setPaidNotice(true);
-      notify('On your phone, dial *334# or open the M-Pesa app to pay.');
-      return;
-    }
-    try {
-      await Linking.openURL(`tel:${code}`);
-    } catch {
-      setPaidNotice(true);
-    }
+  const launchMpesa = async () => {
+    const result = await openMpesaApp();
+    setHandoff(result);
+    setPaidNotice(true);
+    if (result === 'app') notify('Opening the M-Pesa app…');
+    else if (result === 'ussd') notify('Opening your dialler with *334#…');
+    else notify('Open your M-Pesa app or dial *334# to pay this merchant.');
+  };
+
+  const openDialler = async () => {
+    const ok = await dialMpesaUssd();
+    setHandoff('ussd');
+    if (!ok) notify(`Dial ${'*334#'} on your phone to open M-Pesa.`);
   };
 
   const simulate = (outcome: Outcome) => {
@@ -276,12 +293,15 @@ export default function CustomerPayScreen() {
               </View>
 
               <Button
-                label={isDemo ? 'Simulate paying this merchant' : 'Open M-Pesa on this phone'}
+                label={isDemo ? 'Simulate paying this merchant' : 'Pay with M-Pesa app'}
                 size="lg"
                 fullWidth
                 icon={isDemo ? <QrCode color={colors.navy} size={18} /> : <Phone color={colors.navy} size={18} />}
-                onPress={isDemo ? () => setSimOpen(true) : dialMpesa}
+                onPress={isDemo ? () => setSimOpen(true) : launchMpesa}
               />
+              {!isDemo ? (
+                <Button label="Open dialler & dial *334#" variant="secondary" fullWidth icon={<Phone color={colors.neon} size={16} />} onPress={openDialler} />
+              ) : null}
               <Button label="Copy payment details" variant="secondary" fullWidth icon={<Copy color={colors.neon} size={16} />} onPress={copyDetails} />
 
               {isDemo ? (
@@ -299,7 +319,13 @@ export default function CustomerPayScreen() {
                   </Text>
                   {paidNotice ? (
                     <View style={{ gap: 8, marginTop: 6 }}>
-                      <Text style={styles.realNoteStrong}>Dial *334# or open the M-Pesa app on your phone to complete this payment. Then share the transaction code with the merchant.</Text>
+                      <Text style={styles.realNoteStrong}>
+                        {handoff === 'app'
+                          ? `If the M-Pesa app did not open, dial *334# or open it manually, then pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}.`
+                          : handoff === 'ussd'
+                            ? 'Your dialler should now show *334#. Choose the Lipa na M-Pesa option and use the merchant number shown above.'
+                            : `Open your M-Pesa app or dial *334# on your phone, pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}, then share the transaction code with the merchant.`}
+                      </Text>
                       <Button label="I have paid — show note to merchant" size="sm" variant="secondary" onPress={() => notify('Show your M-Pesa SMS to the merchant so they can record the payment.')} />
                     </View>
                   ) : null}
