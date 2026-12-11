@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "ideavo-expo",
-    "slug": "ideavo-expo",
+    "name": "TECHLABS FINTECH",
+    "slug": "techlabs-fintech",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "techlabsfintech",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
@@ -14,7 +14,8 @@
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "TECHLABS FINTECH"
     },
     "plugins": [
       "expo-router",
@@ -22,7 +23,8 @@
       "expo-web-browser"
     ],
     "experiments": {
-      "typedRoutes": true
-    }
+      "typedRoutes": false
+    },
+    "backgroundColor": "#040B16"
   }
 }
