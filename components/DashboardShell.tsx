@@ -1,9 +1,9 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { usePathname, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import {
-  ExternalLink, LayoutDashboard, LifeBuoy, LogOut, QrCode, ReceiptText, ScanLine,
-  ShieldCheck, UserRound, Users,
+  BookOpen, ExternalLink, LayoutDashboard, LifeBuoy, LogOut, QrCode, ReceiptText, ScanLine,
+  ShieldCheck, Smartphone, UserRound, Users, Wallet,
 } from 'lucide-react-native';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
@@ -15,7 +15,9 @@ const VENDOR_NAV = [
   { label: 'QR Codes', href: '/qr', icon: QrCode },
   { label: 'Poster Designer', href: '/poster', icon: ScanLine },
   { label: 'Transactions', href: '/transactions', icon: ReceiptText },
+  { label: 'Payment Instructions', href: '/instructions', icon: Smartphone },
   { label: 'Business Profile', href: '/profile', icon: UserRound },
+  { label: 'How It Works', href: '/how-it-works', icon: BookOpen },
   { label: 'Support', href: '/support', icon: LifeBuoy },
 ];
 
@@ -24,18 +26,30 @@ const ADMIN_NAV = [
   { label: 'Vendors', href: '/admin?tab=vendors', icon: Users },
   { label: 'QR Codes', href: '/admin?tab=qrs', icon: QrCode },
   { label: 'Payment Records', href: '/admin?tab=payments', icon: ReceiptText },
+  { label: 'Subscriptions', href: '/admin?tab=subscriptions', icon: Wallet },
   { label: 'Support', href: '/admin?tab=support', icon: LifeBuoy },
 ];
+
+function navActive(item: { href: string }, pathname: string, tab?: string): boolean {
+  if (item.href.includes('?')) {
+    const [path, query] = item.href.split('?');
+    const wanted = new URLSearchParams(query).get('tab');
+    return pathname === path && (tab || 'overview') === wanted;
+  }
+  if (item.href === '/admin') return pathname === '/admin' && (!tab || tab === 'overview');
+  return pathname === item.href;
+}
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const { width } = useWindowDimensions();
   const desktop = width >= 980;
   const pathname = usePathname();
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const activeTab = typeof params.tab === 'string' ? params.tab : undefined;
   const router = useRouter();
   const { currentVendor, session, activeMode, logout } = useApp();
   const isAdmin = session?.role === 'admin';
   const nav = isAdmin ? ADMIN_NAV : VENDOR_NAV;
-  const currentTab = pathname === '/admin' ? 'admin' : '';
 
   const handleLogout = () => {
     logout();
@@ -72,7 +86,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       {!desktop ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.mobileNav} contentContainerStyle={styles.mobileNavInner}>
           {nav.map((item) => {
-            const active = pathname === item.href.split('?')[0] && (item.href.includes('?') ? false : true);
+            const active = navActive(item, pathname, activeTab);
             return (
               <Pressable key={item.href} onPress={() => router.push(item.href as any)} style={[styles.mobilePill, active && styles.mobilePillActive]}>
                 <item.icon color={active ? colors.navy : colors.muted} size={15} />
@@ -104,7 +118,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
             <View style={styles.navList}>
               {nav.map((item) => {
-                const active = pathname === item.href.split('?')[0] && !item.href.includes('?');
+                const active = navActive(item, pathname, activeTab);
                 return (
                   <Pressable
                     key={item.href}

@@ -2,8 +2,8 @@ import React, { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
-  ArrowRight, ArrowUpRight, BarChart3, CircleDollarSign, Clock3, FileText, Plus, QrCode,
-  ReceiptText, ScanLine, ShieldCheck, TrendingUp, UserRound, Wallet,
+  ArrowRight, ArrowUpRight, BarChart3, BookOpen, CircleDollarSign, Clock3, Download, FileText,
+  LifeBuoy, Plus, QrCode, ReceiptText, ScanLine, ShieldCheck, Smartphone, TrendingUp, UserRound, Wallet,
 } from 'lucide-react-native';
 import { DashboardShell } from '@/components/DashboardShell';
 import { RequireVendor } from '@/components/Gates';
@@ -59,6 +59,18 @@ function DashboardContent() {
 
   const profileComplete = [vendor.businessName, vendor.location, vendor.county, vendor.category, vendor.logo, vendor.phone].filter(Boolean).length;
 
+  const FEATURES = [
+    { icon: QrCode, title: 'QR generator', detail: 'Create a Till, PayBill, Pochi or general QR', href: '/qr', primary: true },
+    { icon: ScanLine, title: 'Poster designer', detail: 'Print A4, A5 and counter posters', href: '/poster', primary: true },
+    { icon: ReceiptText, title: 'Record a payment', detail: 'Save a transaction code manually', href: '/transactions?new=1', primary: true },
+    { icon: FileText, title: 'Transactions', detail: 'Filter, verify and export records', href: '/transactions' },
+    { icon: Download, title: 'Export & reconcile', detail: 'PDF and Excel for your accountant', href: '/transactions' },
+    { icon: Smartphone, title: 'Payment instructions', detail: 'Till, PayBill and Pochi step-by-step', href: '/instructions' },
+    { icon: UserRound, title: 'Business profile', detail: `${profileComplete}/6 details complete · ${dests.length} destination(s)`, href: '/profile' },
+    { icon: BookOpen, title: 'How it works', detail: 'The full scan-to-pay journey', href: '/how-it-works' },
+    { icon: LifeBuoy, title: 'Support', detail: 'Get help or browse FAQs', href: '/support' },
+  ];
+
   return (
     <View style={{ gap: spacing.xl }}>
       <PageHeader
@@ -79,22 +91,32 @@ function DashboardContent() {
         <StatCard label="Active QR codes" value={`${qrs.filter((q) => q.status === 'active').length}`} sub={`${qrs.length} generated`} icon={<QrCode color={colors.neon} size={16} />} />
       </View>
 
-      <View style={[styles.quickRow, { flexDirection: desktop ? 'row' : 'column' }]}>
-        {[
-          { icon: QrCode, title: 'Generate a QR', text: 'Create a Till, PayBill or Pochi QR', href: '/qr' },
-          { icon: ScanLine, title: 'Design a poster', text: 'A4, A5 and counter formats', href: '/poster' },
-          { icon: ReceiptText, title: 'Record a payment', text: 'Save a transaction code manually', href: '/transactions?new=1' },
-          { icon: UserRound, title: 'Business profile', text: `${profileComplete}/6 details complete`, href: '/profile' },
-        ].map((q) => (
-          <Pressable key={q.title} onPress={() => router.push(q.href as any)} style={({ hovered }: any) => [styles.quickCard, hovered && { borderColor: colors.neonBorder }]}>
-            <View style={styles.quickIcon}><q.icon color={colors.neon} size={18} /></View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.quickTitle}>{q.title}</Text>
-              <Text style={styles.quickText}>{q.text}</Text>
-            </View>
-            <ArrowUpRight color={colors.muted2} size={15} />
-          </Pressable>
-        ))}
+      <View style={{ gap: spacing.md }}>
+        <View style={styles.hubHead}>
+          <View>
+            <Text style={styles.cardTitle}>All features</Text>
+            <Text style={styles.cardSub}>Everything in your workspace, one tap away.</Text>
+          </View>
+          <Badge label={`${FEATURES.length} tools`} tone="muted" />
+        </View>
+        <View style={styles.hubGrid}>
+          {FEATURES.map((q) => (
+            <Pressable
+              key={q.title}
+              onPress={() => router.push(q.href as any)}
+              style={({ hovered }: any) => [styles.hubCard, q.primary && styles.hubCardPrimary, hovered && { borderColor: colors.neonBorder, transform: [{ translateY: -2 }] }]}
+            >
+              <View style={[styles.quickIcon, q.primary && { backgroundColor: colors.neon, borderColor: colors.neon }]}>
+                <q.icon color={q.primary ? colors.navy : colors.neon} size={18} />
+              </View>
+              <View style={{ flex: 1, gap: 3 }}>
+                <Text style={styles.quickTitle}>{q.title}</Text>
+                <Text style={styles.quickText}>{q.detail}</Text>
+              </View>
+              <ArrowUpRight color={colors.muted2} size={15} />
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       <View style={[styles.mainRow, { flexDirection: desktop ? 'row' : 'column' }]}>
@@ -230,12 +252,14 @@ function DashboardContent() {
 
 const styles = StyleSheet.create({
   statsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  quickRow: { gap: spacing.md },
-  quickCard: {
-    flex: 1, minWidth: 210, flexDirection: 'row', alignItems: 'center', gap: 12,
+  hubHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' },
+  hubGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  hubCard: {
+    flexGrow: 1, flexBasis: 280, minWidth: 240, flexDirection: 'row', alignItems: 'center', gap: 12,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderSoft,
     borderRadius: radius.lg, padding: spacing.lg,
   },
+  hubCardPrimary: { borderColor: colors.neonBorder, backgroundColor: 'rgba(61,255,162,0.05)' },
   quickIcon: {
     width: 38, height: 38, borderRadius: 11, backgroundColor: colors.neonSoft,
     borderWidth: 1, borderColor: colors.neonBorder, alignItems: 'center', justifyContent: 'center',
