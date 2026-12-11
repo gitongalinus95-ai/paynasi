@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalPage } from '@/components/LegalPage';
+import { CUSTOMER_CARE } from '@/constants/contact';
 
 export default function TermsScreen() {
   return (
@@ -92,7 +93,7 @@ export default function TermsScreen() {
         {
           title: 'Contact',
           body: [
-            'For questions about these terms, contact support@techlabs.co.ke. TECHLABS FINTECH, Nairobi, Kenya.',
+            `For questions about these terms, contact ${CUSTOMER_CARE.email} or call customer care on ${CUSTOMER_CARE.display}. TECHLABS FINTECH, Nairobi, Kenya.`,
           ],
         },
       ]}

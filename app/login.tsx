@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, Linking } from 'react-native';
 import { Link, useRouter } from 'expo-router';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react-native';
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react-native';
 import { SiteShell } from '@/components/SiteChrome';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
+import { CUSTOMER_CARE, telHref } from '@/constants/contact';
 import { useApp } from '@/context/AppContext';
 
 export default function LoginScreen() {
@@ -154,6 +155,13 @@ export default function LoginScreen() {
                 We never ask for your M-Pesa PIN or Safaricom credentials.
               </Text>
             </View>
+
+            <Pressable style={styles.careRow} onPress={() => Linking.openURL(telHref)}>
+              <Phone color={colors.neon} size={13} />
+              <Text style={styles.careText}>
+                Need help signing in? Customer care <Text style={styles.careNumber}>{CUSTOMER_CARE.display}</Text>
+              </Text>
+            </Pressable>
           </Card>
         </View>
       </ScrollView>
@@ -201,4 +209,7 @@ const styles = StyleSheet.create({
   footLink: { color: colors.neon, fontSize: 13, fontWeight: font.semi },
   securityRow: { flexDirection: 'row', alignItems: 'center', gap: 7, justifyContent: 'center', marginTop: 2 },
   securityText: { color: colors.muted2, fontSize: 11 },
+  careRow: { flexDirection: 'row', alignItems: 'center', gap: 7, justifyContent: 'center', marginTop: 10, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.borderSoft },
+  careText: { color: colors.muted, fontSize: 11 },
+  careNumber: { color: colors.neon, fontWeight: font.bold },
 });

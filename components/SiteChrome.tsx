@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link, usePathname, useRouter } from 'expo-router';
-import { ArrowRight, LayoutDashboard, Menu, ShieldCheck, X } from 'lucide-react-native';
+import { ArrowRight, LayoutDashboard, Menu, Phone, ShieldCheck, X } from 'lucide-react-native';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
+import { CUSTOMER_CARE, telHref } from '@/constants/contact';
 import { useApp } from '@/context/AppContext';
 import { Logo } from './ui/Logo';
 import { Button } from './ui/Button';
@@ -127,6 +128,12 @@ export function SiteFooter() {
             <ShieldCheck color={colors.neon} size={16} />
             <Text style={styles.trustText}>No M-Pesa API keys · No fund holding · No PIN requests</Text>
           </View>
+          <Pressable style={styles.trustRow} onPress={() => Linking.openURL(telHref)}>
+            <Phone color={colors.neon} size={15} />
+            <Text style={styles.trustText}>
+              Customer care <Text style={styles.careNumber}>{CUSTOMER_CARE.display}</Text>
+            </Text>
+          </Pressable>
         </View>
         <View style={styles.footerCols}>
           <FooterCol
@@ -242,6 +249,7 @@ const styles = StyleSheet.create({
   footerBlurb: { color: colors.muted, fontSize: 13, lineHeight: 20 },
   trustRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   trustText: { color: colors.muted2, fontSize: 11 },
+  careNumber: { color: colors.neon, fontWeight: font.bold },
   footerCols: { flexDirection: 'row', flexWrap: 'wrap', gap: 44 },
   footerCol: { gap: 9, minWidth: 120 },
   footerTitle: { color: colors.white, fontSize: 12, fontWeight: font.bold, letterSpacing: 1, marginBottom: 3 },

@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalPage } from '@/components/LegalPage';
+import { CUSTOMER_CARE } from '@/constants/contact';
 
 export default function PrivacyScreen() {
   return (
@@ -10,7 +11,7 @@ export default function PrivacyScreen() {
         {
           title: 'Who we are',
           body: [
-            'TECHLABS FINTECH is a product of TechLabs, based in Kenya. For privacy questions, contact our support team at support@techlabs.co.ke.',
+            `TECHLABS FINTECH is a product of TechLabs, based in Kenya. For privacy questions, contact our support team at ${CUSTOMER_CARE.email} or call customer care on ${CUSTOMER_CARE.display}.`,
           ],
         },
         {
@@ -93,7 +94,7 @@ export default function PrivacyScreen() {
         {
           title: 'Complaints',
           body: [
-            'If you are unhappy with how we handle your data, contact us first at support@techlabs.co.ke. You also have the right to complain to the Office of the Data Protection Commissioner (ODPC) in Kenya.',
+            `If you are unhappy with how we handle your data, contact us first at ${CUSTOMER_CARE.email} or ${CUSTOMER_CARE.display}. You also have the right to complain to the Office of the Data Protection Commissioner (ODPC) in Kenya.`,
           ],
         },
       ]}

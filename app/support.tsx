@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ArrowRight, CheckCircle2, ChevronDown, Clock, Mail, MessageSquare, Phone, Send, ShieldCheck } from 'lucide-react-native';
 import { SiteShell } from '@/components/SiteChrome';
@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { SectionHeading } from '@/components/ui/Section';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
+import { CUSTOMER_CARE, telHref } from '@/constants/contact';
 import { useApp } from '@/context/AppContext';
 
 const FAQS = [
@@ -59,19 +60,28 @@ export default function SupportScreen() {
           </Text>
           <View style={[styles.contactRow, { flexDirection: desktop ? 'row' : 'column' }]}>
             {[
-              { icon: Mail, title: 'Email support', value: 'support@techlabs.co.ke', note: 'Replies within one business day' },
-              { icon: Phone, title: 'Call us', value: '+254 700 000 000', note: 'Mon–Fri, 8am–6pm EAT' },
+              { icon: Mail, title: 'Email support', value: CUSTOMER_CARE.email, note: 'Replies within one business day', href: `mailto:${CUSTOMER_CARE.email}` },
+              { icon: Phone, title: 'Customer care', value: CUSTOMER_CARE.display, note: CUSTOMER_CARE.hours, href: telHref },
               { icon: Clock, title: 'Help centre', value: 'Self-service answers', note: 'Browse the FAQs below' },
-            ].map((c) => (
-              <Card key={c.title} style={styles.contactCard}>
-                <View style={styles.contactIcon}><c.icon color={colors.neon} size={19} /></View>
-                <View style={{ gap: 3 }}>
-                  <Text style={styles.contactTitle}>{c.title}</Text>
-                  <Text style={styles.contactValue}>{c.value}</Text>
-                  <Text style={styles.contactNote}>{c.note}</Text>
-                </View>
-              </Card>
-            ))}
+            ].map((c) => {
+              const body = (
+                <Card style={styles.contactCard}>
+                  <View style={styles.contactIcon}><c.icon color={colors.neon} size={19} /></View>
+                  <View style={{ gap: 3 }}>
+                    <Text style={styles.contactTitle}>{c.title}</Text>
+                    <Text style={styles.contactValue}>{c.value}</Text>
+                    <Text style={styles.contactNote}>{c.note}</Text>
+                  </View>
+                </Card>
+              );
+              return c.href ? (
+                <Pressable key={c.title} style={{ flex: 1, minWidth: 240 }} onPress={() => Linking.openURL(c.href!)}>
+                  {body}
+                </Pressable>
+              ) : (
+                <View key={c.title} style={{ flex: 1, minWidth: 240 }}>{body}</View>
+              );
+            })}
           </View>
         </View>
 
