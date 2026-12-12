@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link, usePathname, useRouter } from 'expo-router';
-import { ArrowRight, LayoutDashboard, Menu, Phone, ShieldCheck, X } from 'lucide-react-native';
+import { ArrowRight, LayoutDashboard, Menu, Phone, X } from 'lucide-react-native';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
 import { CUSTOMER_CARE, telHref } from '@/constants/contact';
 import { useApp } from '@/context/AppContext';
@@ -113,84 +113,49 @@ export function SiteHeader() {
   );
 }
 
+const FOOTER_LINKS: [string, string][] = [
+  ['Real', '/real'],
+  ['Demo', '/demo'],
+  ['QR', '/qr'],
+  ['M-PESA QR', '/mpesa-qr'],
+  ['Instructions', '/instructions'],
+  ['Support', '/support'],
+  ['Terms', '/terms'],
+  ['Privacy', '/privacy'],
+  ['Licences', '/licenses'],
+];
+
 export function SiteFooter() {
   const router = useRouter();
   const go = (href: string) => router.push(href as any);
   return (
     <View style={styles.footer}>
-      <View style={styles.footerInner}>
-        <View style={styles.footerBrand}>
-          <Logo />
-          <Text style={styles.footerBlurb}>
-            A QR payment information platform for Kenyan merchants. Generate QR codes that point to your
-            existing M-Pesa Till, PayBill or Pochi destination.
-          </Text>
-          <View style={styles.trustRow}>
-            <ShieldCheck color={colors.neon} size={16} />
-            <Text style={styles.trustText}>No M-Pesa API keys · No fund holding · No PIN requests</Text>
-          </View>
-          <Pressable style={styles.trustRow} onPress={() => Linking.openURL(telHref)}>
-            <Phone color={colors.neon} size={15} />
-            <Text style={styles.trustText}>
-              Customer care <Text style={styles.careNumber}>{CUSTOMER_CARE.display}</Text>
-            </Text>
-          </Pressable>
-        </View>
-        <View style={styles.footerCols}>
-          <FooterCol
-            title="Platform"
-            links={[
-              ['Real Mode', '/real'],
-              ['Demo Mode', '/demo'],
-              ['QR Generator', '/qr'],
-              ['M-PESA QR', '/mpesa-qr'],
-              ['Payment instructions', '/instructions'],
-              ['Dashboard', '/dashboard'],
-            ]}
-            onPress={go}
-          />
-          <FooterCol
-            title="Company"
-            links={[
-              ['How it works', '/how-it-works'],
-              ['Support', '/support'],
-              ['Admin', '/admin'],
-              ['Merchant login', '/login'],
-            ]}
-            onPress={go}
-          />
-          <FooterCol
-            title="Legal"
-            links={[
-              ['Terms & conditions', '/terms'],
-              ['Privacy policy', '/privacy'],
-              ['Licences & protocols', '/licenses'],
-            ]}
-            onPress={go}
-          />
-        </View>
-      </View>
-      <View style={styles.footerBottom}>
-        <Text style={styles.footerNote}>
-          © {new Date().getFullYear()} PAYNASI. All rights reserved. Paynasi is not a payment
-          processor, wallet, bank or money-holding intermediary. All payments go directly to the merchant's
-          existing Safaricom M-Pesa destination.
-        </Text>
-        <Text style={styles.powered}>Designed by Linnus Gitonga</Text>
-      </View>
-    </View>
-  );
-}
-
-function FooterCol({ title, links, onPress }: { title: string; links: [string, string][]; onPress: (href: string) => void }) {
-  return (
-    <View style={styles.footerCol}>
-      <Text style={styles.footerTitle}>{title}</Text>
-      {links.map(([label, href]) => (
-        <Pressable key={href} onPress={() => onPress(href)}>
-          <Text style={styles.footerLink}>{label}</Text>
+      <View style={styles.footerBar}>
+        <Pressable style={styles.footerBrandRow} onPress={() => go('/')}>
+          <Logo compact />
+          <Text style={styles.footerWord}>PAYNASI</Text>
         </Pressable>
-      ))}
+
+        <View style={styles.footerLinks}>
+          {FOOTER_LINKS.map(([label, href]) => (
+            <Pressable key={href} onPress={() => go(href)} style={({ hovered }: any) => [styles.footerLink, hovered && { backgroundColor: colors.surfaceAlt }]}>
+              <Text style={styles.footerLinkText}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Pressable style={styles.carePill} onPress={() => Linking.openURL(telHref)}>
+          <Phone color={colors.neon} size={13} />
+          <Text style={styles.carePillText}>{CUSTOMER_CARE.display}</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.footerBase}>
+        <Text style={styles.footerFine}>
+          © {new Date().getFullYear()} PAYNASI · Not a payment processor · No fund holding · Never asks for a PIN
+        </Text>
+        <Text style={styles.footerCredit}>Designed by Linnus Gitonga</Text>
+      </View>
     </View>
   );
 }
@@ -243,24 +208,28 @@ const styles = StyleSheet.create({
   mobileLink: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.borderSoft },
   mobileLinkText: { color: colors.text, fontSize: 15, fontWeight: font.semi },
   mobileActions: { gap: 10, paddingTop: spacing.lg },
-  footer: { backgroundColor: '#03070E', borderTopWidth: 1, borderTopColor: colors.borderSoft, marginTop: 40 },
-  footerInner: {
-    maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl,
-    paddingVertical: 44, flexDirection: 'row', flexWrap: 'wrap', gap: 40, justifyContent: 'space-between',
+  footer: {
+    backgroundColor: '#03070E', borderTopWidth: 2, borderTopColor: colors.neon, marginTop: 18,
   },
-  footerBrand: { flex: 1, minWidth: 280, maxWidth: 420, gap: 14 },
-  footerBlurb: { color: colors.muted, fontSize: 13, lineHeight: 20 },
-  trustRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  trustText: { color: colors.muted2, fontSize: 11 },
-  careNumber: { color: colors.neon, fontWeight: font.bold },
-  footerCols: { flexDirection: 'row', flexWrap: 'wrap', gap: 44 },
-  footerCol: { gap: 9, minWidth: 120 },
-  footerTitle: { color: colors.white, fontSize: 12, fontWeight: font.bold, letterSpacing: 1, marginBottom: 3 },
-  footerLink: { color: colors.muted, fontSize: 13 },
-  footerBottom: {
-    borderTopWidth: 1, borderTopColor: colors.borderSoft, paddingHorizontal: spacing.xl,
-    paddingVertical: 20, gap: 10, maxWidth, width: '100%', alignSelf: 'center',
+  footerBar: {
+    maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.lg, paddingVertical: 6,
+    flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between',
   },
-  footerNote: { color: colors.muted2, fontSize: 11, lineHeight: 17, maxWidth: 900 },
-  powered: { color: colors.neon, fontSize: 11, fontWeight: font.bold, letterSpacing: 0.5 },
+  footerBrandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  footerWord: { color: colors.white, fontSize: 12.5, fontWeight: font.black, letterSpacing: 0.6 },
+  footerLinks: { flexDirection: 'row', alignItems: 'center', gap: 2, flexWrap: 'wrap', flex: 1, justifyContent: 'center', minWidth: 220 },
+  footerLink: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: radius.sm },
+  footerLinkText: { color: colors.muted, fontSize: 11.5, fontWeight: font.medium },
+  carePill: {
+    flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: colors.neonBorder,
+    backgroundColor: colors.neonSoft, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5,
+  },
+  carePillText: { color: colors.neon, fontSize: 11, fontWeight: font.bold },
+  footerBase: {
+    borderTopWidth: 1, borderTopColor: colors.borderSoft, paddingHorizontal: spacing.lg, paddingVertical: 6,
+    maxWidth, width: '100%', alignSelf: 'center', flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'space-between', gap: 10, flexWrap: 'wrap',
+  },
+  footerFine: { color: colors.muted2, fontSize: 10, lineHeight: 15 },
+  footerCredit: { color: colors.neon, fontSize: 10, fontWeight: font.bold, letterSpacing: 0.4 },
 });
