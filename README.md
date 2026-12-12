@@ -59,6 +59,7 @@ The active environment is shown in the dashboard header and highlighted with a b
 | `/login` | Merchant/admin sign-in |
 | `/dashboard` | Vendor overview, totals, charts, recent records |
 | `/qr` | QR generator + management (PNG/PDF download) |
+| `/mpesa-qr` | Real M-PESA-scannable QR generator (BG / PB / SM payloads) |
 | `/poster` | Poster designer (A4/A5/counter), print & PDF |
 | `/transactions` | Payment records, filters, statuses, exports |
 | `/profile` | Business profile, destinations CRUD, plans |
@@ -77,6 +78,24 @@ The active environment is shown in the dashboard header and highlighted with a b
 5. The merchant records the payment and sets a status: **Recorded → Awaiting verification → Verified by merchant**, or **Rejected**.
 
 Statuses reflect **merchant verification only** — never Safaricom confirmation.
+
+### Real M-PESA QR (scan-with-M-PESA-app)
+
+The `/mpesa-qr` page generates codes in the official M-PESA scan format, so the
+**M-PESA app's own scanner** opens the payment pre-filled (destination and, if
+you set one, the amount):
+
+| Method | Payload |
+|---|---|
+| Till (Buy Goods) | `BG\|<tillNumber>\|<amount>` |
+| PayBill | `PB\|<paybillNumber>\|<amount>\|<accountNumber>` |
+| Send Money / Pochi | `SM\|<phoneNumber>\|<amount>` |
+
+Leave the amount blank (payload amount `0`) to let the customer choose. These
+payload formats are adapted from the MIT-licensed [PesaQR](https://github.com/DavidAmunga/pesaqr)
+project. No Daraja API, keys or fund movement are involved — the customer always
+confirms inside their own M-PESA app.
+
 
 ## Project structure
 

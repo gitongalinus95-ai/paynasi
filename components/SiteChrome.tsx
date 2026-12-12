@@ -142,6 +142,7 @@ export function SiteFooter() {
               ['Real Mode', '/real'],
               ['Demo Mode', '/demo'],
               ['QR Generator', '/qr'],
+              ['M-PESA QR', '/mpesa-qr'],
               ['Payment instructions', '/instructions'],
               ['Dashboard', '/dashboard'],
             ]}

@@ -61,6 +61,7 @@ function DashboardContent() {
 
   const FEATURES = [
     { icon: QrCode, title: 'QR generator', detail: 'Create a Till, PayBill, Pochi or general QR', href: '/qr', primary: true },
+    { icon: Smartphone, title: 'M-PESA QR (real)', detail: 'Scan-to-pay code the M-PESA app reads', href: '/mpesa-qr', primary: true },
     { icon: ScanLine, title: 'Poster designer', detail: 'Print A4, A5 and counter posters', href: '/poster', primary: true },
     { icon: ReceiptText, title: 'Record a payment', detail: 'Save a transaction code manually', href: '/transactions?new=1', primary: true },
     { icon: FileText, title: 'Transactions', detail: 'Filter, verify and export records', href: '/transactions' },

@@ -13,6 +13,7 @@ import { Badge } from './ui/Badge';
 const VENDOR_NAV = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'QR Codes', href: '/qr', icon: QrCode },
+  { label: 'M-PESA QR', href: '/mpesa-qr', icon: Smartphone },
   { label: 'Poster Designer', href: '/poster', icon: ScanLine },
   { label: 'Transactions', href: '/transactions', icon: ReceiptText },
   { label: 'Payment Instructions', href: '/instructions', icon: Smartphone },

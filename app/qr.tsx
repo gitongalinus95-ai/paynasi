@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 import { useRouter } from 'expo-router';
 import {
   Check, Copy, Download, FileDown, FileText, Link2, Palette, Plus, Printer, QrCode,
-  RefreshCw, ScanLine, Sparkles, ToggleLeft, ToggleRight, Trash2,
+  RefreshCw, ScanLine, Smartphone, Sparkles, ToggleLeft, ToggleRight, Trash2,
 } from 'lucide-react-native';
 import { DashboardShell } from '@/components/DashboardShell';
 import { RequireVendor } from '@/components/Gates';
@@ -307,6 +307,18 @@ function QrContent() {
           </Text>
         </View>
         <Button label="Open poster designer" variant="secondary" size="sm" onPress={() => router.push('/poster')} />
+      </Card>
+
+      <Card style={[styles.helpCard, { borderColor: colors.neonBorder }]}>
+        <Smartphone color={colors.neon} size={20} />
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={styles.helpTitle}>Want a code the M-PESA app scans directly?</Text>
+          <Text style={styles.helpText}>
+            The M-PESA QR generator creates the official scan format (BG / PB / SM) that opens the M-PESA app with your
+            number — and amount — already filled in. No Daraja API needed.
+          </Text>
+        </View>
+        <Button label="Open M-PESA QR" size="sm" onPress={() => router.push('/mpesa-qr')} />
       </Card>
     </View>
   );
