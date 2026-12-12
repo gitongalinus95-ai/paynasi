@@ -123,6 +123,7 @@ const FOOTER_LINKS: [string, string][] = [
   ['Terms', '/terms'],
   ['Privacy', '/privacy'],
   ['Licences', '/licenses'],
+  ['Admin', '/admin.zite'],
 ];
 
 export function SiteFooter() {

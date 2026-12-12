@@ -22,7 +22,7 @@ export function RequireVendor({ children }: { children: (vendorId: string) => Re
 export function RequireAdmin({ children }: { children: React.ReactNode }) {
   const { hydrated, session } = useApp();
   if (!hydrated) return <LoadingScreen />;
-  if (session?.role !== 'admin') return <Redirect href="/login" />;
+  if (session?.role !== 'admin') return <Redirect href="/admin.zite" />;
   return <>{children}</>;
 }
 

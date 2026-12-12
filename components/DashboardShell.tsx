@@ -54,7 +54,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const handleLogout = () => {
     logout();
-    router.replace('/');
+    router.replace(isAdmin ? '/admin.zite' : '/');
   };
 
   return (

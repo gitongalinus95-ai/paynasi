@@ -33,7 +33,7 @@ const FEATURES: Feature[] = [
   { icon: LogIn, title: 'Sign In', sub: 'Merchant & admin', href: '/login' },
   { icon: LifeBuoy, title: 'Support', sub: 'Talk to a human', href: '/support' },
   { icon: Scale, title: 'Licences', sub: 'Protocols & rules', href: '/licenses' },
-  { icon: Users, title: 'Admin Console', sub: 'Manage the platform', href: '/admin' },
+  { icon: Users, title: 'Admin Portal', sub: 'Separate admin sign-in', href: '/admin.zite' },
 ];
 
 export default function LandingScreen() {

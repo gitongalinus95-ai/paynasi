@@ -40,6 +40,14 @@ Seeded accounts (also exported from `lib/seed.ts`):
 
 On the **Login** page you can also enter Demo Mode in one tap without typing a password.
 
+The **admin console is a separate portal** at the link below — it is not shown as a tab on the
+merchant login page. Unauthenticated visits to `/admin` redirect here.
+
+| | |
+|---|---|
+| Admin portal | `/admin.zite` (e.g. `paynasi.co.ke/admin.zite`) |
+| Merchant sign-in | `/login` |
+
 ## Real vs Demo mode
 
 The two environments are strictly isolated — records, QR codes and vendors never cross over.
@@ -68,6 +76,7 @@ The active environment is shown in the dashboard header and highlighted with a b
 | `/licenses` | Licences, platform protocols and third-party attributions |
 | `/support` | Support tickets + FAQ |
 | `/terms` · `/privacy` | Legal pages |
+| `/admin.zite` | **Separate admin portal sign-in** (restricted; not linked from merchant login) |
 | `/admin` | Admin dashboard (overview, vendors, QRs, payments, subscriptions, support) |
 
 ## QR & payment flow

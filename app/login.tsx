@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, Linking, ImageBackground } from 'react-native';
 import { Link, useRouter } from 'expo-router';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react-native';
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles, Store } from 'lucide-react-native';
 import { SiteShell } from '@/components/SiteChrome';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -15,8 +15,7 @@ export default function LoginScreen() {
   const { width } = useWindowDimensions();
   const desktop = width >= 900;
   const router = useRouter();
-  const { login, loginAdmin, enterDemo, session } = useApp();
-  const [mode, setMode] = useState<'vendor' | 'admin'>('vendor');
+  const { login, enterDemo, session } = useApp();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -42,13 +41,13 @@ export default function LoginScreen() {
   const submit = () => {
     setError('');
     setBusy(true);
-    const result = mode === 'admin' ? loginAdmin(email, password) : login(email, password);
+    const result = login(email, password);
     setBusy(false);
     if (!result.ok) {
       setError(result.error ?? 'Unable to sign in.');
       return;
     }
-    router.replace(mode === 'admin' ? '/admin' : '/dashboard');
+    router.replace('/dashboard');
   };
 
   const quickDemo = () => {
@@ -95,19 +94,13 @@ export default function LoginScreen() {
           </ImageBackground>
 
           <Card style={styles.formCard}>
-            <View style={styles.toggle}>
-              <Pressable style={[styles.toggleBtn, mode === 'vendor' && styles.toggleActive]} onPress={() => { setMode('vendor'); setError(''); }}>
-                <Text style={[styles.toggleText, mode === 'vendor' && styles.toggleTextActive]}>Merchant</Text>
-              </Pressable>
-              <Pressable style={[styles.toggleBtn, mode === 'admin' && styles.toggleActive]} onPress={() => { setMode('admin'); setError(''); }}>
-                <Text style={[styles.toggleText, mode === 'admin' && styles.toggleTextActive]}>Administrator</Text>
-              </Pressable>
+            <View style={styles.merchantHeader}>
+              <View style={styles.merchantHeaderIcon}><Store color={colors.neon} size={18} /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.formTitle}>Merchant sign in</Text>
+                <Text style={styles.formSub}>Use the email and password you registered with.</Text>
+              </View>
             </View>
-
-            <Text style={styles.formTitle}>{mode === 'admin' ? 'Admin sign in' : 'Merchant sign in'}</Text>
-            <Text style={styles.formSub}>
-              {mode === 'admin' ? 'Access the platform console to manage vendors and records.' : 'Use the email and password you registered with.'}
-            </Text>
 
             {error ? <View style={styles.errorBox}><Text style={styles.errorText}>{error}</Text></View> : null}
 
@@ -117,7 +110,7 @@ export default function LoginScreen() {
                 required
                 value={email}
                 onChangeText={(t) => { setEmail(t); setError(''); }}
-                placeholder={mode === 'admin' ? 'admin@paynasi.co.ke' : 'you@business.co.ke'}
+                placeholder="you@business.co.ke"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoComplete="email"
@@ -153,6 +146,16 @@ export default function LoginScreen() {
                 <Pressable><Text style={styles.footLink}>Create a merchant account</Text></Pressable>
               </Link>
             </View>
+
+            <Link href="/admin.zite" asChild>
+              <Pressable style={styles.adminPortalRow}>
+                <ShieldCheck color={colors.muted2} size={13} />
+                <Text style={styles.adminPortalText}>
+                  Administrator? <Text style={styles.adminPortalLink}>Sign in to the admin portal</Text>
+                </Text>
+                <ArrowRight color={colors.muted2} size={13} />
+              </Pressable>
+            </Link>
 
             <View style={styles.securityRow}>
               <Lock color={colors.muted2} size={13} />
@@ -209,7 +212,18 @@ const styles = StyleSheet.create({
   toggleActive: { backgroundColor: colors.neon },
   toggleText: { color: colors.muted, fontSize: 12, fontWeight: font.semi },
   toggleTextActive: { color: colors.navy, fontWeight: font.bold },
-  formTitle: { color: colors.white, fontSize: 22, fontWeight: font.black },
+  merchantHeader: { flexDirection: 'row', alignItems: 'center', gap: 11 },
+  merchantHeaderIcon: {
+    width: 40, height: 40, borderRadius: 12, backgroundColor: colors.neonSoft,
+    borderWidth: 1, borderColor: colors.neonBorder, alignItems: 'center', justifyContent: 'center',
+  },
+  adminPortalRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 7, justifyContent: 'center',
+    paddingTop: 12, marginTop: 2, borderTopWidth: 1, borderTopColor: colors.borderSoft,
+  },
+  adminPortalText: { color: colors.muted, fontSize: 11 },
+  adminPortalLink: { color: colors.neon, fontWeight: font.bold },
+  formTitle: { color: colors.white, fontSize: 20, fontWeight: font.black },
   formSub: { color: colors.muted, fontSize: 13, marginTop: -8, lineHeight: 19 },
   errorBox: { backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: 'rgba(255,92,122,0.35)', borderRadius: radius.sm, padding: 10 },
   errorText: { color: colors.danger, fontSize: 12 },
