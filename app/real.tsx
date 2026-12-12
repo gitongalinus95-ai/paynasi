@@ -28,7 +28,9 @@ export default function RealModeScreen() {
     <SiteShell>
       <ScrollView>
         <View style={styles.hero}>
-          <Image source={require('../assets/images/backgrounds/login.jpg')} style={styles.heroBg} resizeMode="cover" />
+          <View pointerEvents="none" style={styles.heroBgWrap}>
+            <Image source={require('../assets/images/backgrounds/login.jpg')} style={styles.heroBg} resizeMode="cover" />
+          </View>
           <View style={styles.heroInner}>
             <View style={styles.heroLeft}>
               <Badge label="REAL MODE" tone="neon" dot />
@@ -176,7 +178,8 @@ function flexDirection(desktop: boolean) {
 
 const styles = StyleSheet.create({
   hero: { borderBottomWidth: 1, borderBottomColor: colors.borderSoft, backgroundColor: colors.navy2 },
-  heroBg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.16 },
+  heroBgWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  heroBg: { width: '100%', height: '100%', opacity: 0.16 },
   heroInner: {
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 48,
     flexDirection: 'row', flexWrap: 'wrap', gap: 40, alignItems: 'center',

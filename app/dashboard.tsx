@@ -85,13 +85,6 @@ function DashboardContent() {
         }
       />
 
-      <View style={styles.statsRow}>
-        <StatCard label="Total recorded" value={formatKES(stats.total)} sub={`${formatNumber(stats.count)} records`} icon={<Wallet color={colors.neon} size={16} />} />
-        <StatCard label="This month" value={formatKES(stats.month)} sub={`${formatNumber(stats.monthCount)} records`} icon={<TrendingUp color={colors.blue} size={16} />} accent={colors.blue} />
-        <StatCard label="Awaiting verification" value={formatKES(stats.awaiting)} sub={`${tx.filter((t) => t.status === 'awaiting').length} to reconcile`} icon={<Clock3 color={colors.warning} size={16} />} accent={colors.warning} />
-        <StatCard label="Active QR codes" value={`${qrs.filter((q) => q.status === 'active').length}`} sub={`${qrs.length} generated`} icon={<QrCode color={colors.neon} size={16} />} />
-      </View>
-
       <View style={{ gap: spacing.md }}>
         <View style={styles.hubHead}>
           <View>
@@ -118,6 +111,14 @@ function DashboardContent() {
             </Pressable>
           ))}
         </View>
+      </View>
+
+
+      <View style={styles.statsRow}>
+        <StatCard label="Total recorded" value={formatKES(stats.total)} sub={`${formatNumber(stats.count)} records`} icon={<Wallet color={colors.neon} size={16} />} />
+        <StatCard label="This month" value={formatKES(stats.month)} sub={`${formatNumber(stats.monthCount)} records`} icon={<TrendingUp color={colors.blue} size={16} />} accent={colors.blue} />
+        <StatCard label="Awaiting verification" value={formatKES(stats.awaiting)} sub={`${tx.filter((t) => t.status === 'awaiting').length} to reconcile`} icon={<Clock3 color={colors.warning} size={16} />} accent={colors.warning} />
+        <StatCard label="Active QR codes" value={`${qrs.filter((q) => q.status === 'active').length}`} sub={`${qrs.length} generated`} icon={<QrCode color={colors.neon} size={16} />} />
       </View>
 
       <View style={[styles.mainRow, { flexDirection: desktop ? 'row' : 'column' }]}>

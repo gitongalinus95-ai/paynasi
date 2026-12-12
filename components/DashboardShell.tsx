@@ -85,17 +85,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       </View>
 
       {!desktop ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.mobileNav} contentContainerStyle={styles.mobileNavInner}>
-          {nav.map((item) => {
-            const active = navActive(item, pathname, activeTab);
-            return (
-              <Pressable key={item.href} onPress={() => router.push(item.href as any)} style={[styles.mobilePill, active && styles.mobilePillActive]}>
-                <item.icon color={active ? colors.navy : colors.muted} size={15} />
-                <Text style={[styles.mobilePillText, active && { color: colors.navy }]}>{item.label}</Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+        <View style={styles.mobileNav}>
+          <View style={styles.mobileNavInner}>
+            {nav.map((item) => {
+              const active = navActive(item, pathname, activeTab);
+              return (
+                <Pressable key={item.href} onPress={() => router.push(item.href as any)} style={[styles.mobilePill, active && styles.mobilePillActive]}>
+                  <item.icon color={active ? colors.navy : colors.muted} size={15} />
+                  <Text style={[styles.mobilePillText, active && { color: colors.navy }]}>{item.label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
       ) : null}
 
       <View style={[styles.body, !desktop && { flexDirection: 'column' }]}>
@@ -181,8 +183,8 @@ const styles = StyleSheet.create({
     width: 34, height: 34, borderRadius: 9, borderWidth: 1, borderColor: colors.border,
     backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
   },
-  mobileNav: { backgroundColor: colors.navy2, borderBottomWidth: 1, borderBottomColor: colors.borderSoft, maxHeight: 60 },
-  mobileNavInner: { paddingHorizontal: spacing.lg, paddingVertical: 10, gap: 8 },
+  mobileNav: { backgroundColor: colors.navy2, borderBottomWidth: 1, borderBottomColor: colors.borderSoft },
+  mobileNavInner: { paddingHorizontal: spacing.lg, paddingVertical: 10, gap: 8, flexDirection: 'row', flexWrap: 'wrap' },
   mobilePill: {
     flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 13, paddingVertical: 8,
     borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface,

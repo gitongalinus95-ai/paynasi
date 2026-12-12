@@ -65,7 +65,7 @@ export default function LoginScreen() {
             style={styles.brandPanel}
             imageStyle={styles.brandPanelImage}
           >
-            <View style={styles.brandPanelOverlay} />
+            <View pointerEvents="none" style={styles.brandPanelOverlay} />
             <Badge label="MERCHANT PORTAL" tone="neon" dot />
             <Text style={styles.brandTitle}>Welcome back to PAYNASI.</Text>
             <Text style={styles.brandSub}>
