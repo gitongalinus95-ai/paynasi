@@ -210,7 +210,7 @@ function QrContent() {
           </View>
           <View style={styles.previewBox}>
             <View style={styles.previewBrandRow}>
-              <Text style={styles.previewBrand}>TECHLABS <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
+              <Text style={styles.previewBrand}>PAYNASI <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
               {activeMode === 'demo' ? <Badge label="DEMO" tone="demo" /> : null}
             </View>
             <Text style={styles.previewLogo}>{vendor.logo}</Text>

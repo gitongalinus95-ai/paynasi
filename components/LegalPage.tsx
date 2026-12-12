@@ -17,7 +17,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
         <View style={styles.hero}>
           <Badge label="LEGAL" tone="blue" />
           <Text style={styles.title}>{title}</Text>
-          <Text style={styles.updated}>Last updated: 11 December 2026 · TECHLABS FINTECH, Kenya</Text>
+          <Text style={styles.updated}>Last updated: 11 December 2026 · PAYNASI, Kenya</Text>
           <Text style={styles.intro}>{intro}</Text>
         </View>
 
@@ -25,7 +25,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
           <Card style={styles.summary}>
             <Text style={styles.summaryTitle}>The short version</Text>
             <Text style={styles.summaryText}>
-              TECHLABS FINTECH generates QR codes containing merchant payment information and provides tools for manual
+              PAYNASI generates QR codes containing merchant payment information and provides tools for manual
               payment record keeping. We are not a payment processor, wallet, bank or money-holding intermediary. We do not
               integrate Safaricom Daraja APIs, request M-Pesa API credentials or ask for customer PINs. All money goes
               directly to the merchant's existing M-Pesa destination.
@@ -46,8 +46,8 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
 
           <Card style={styles.contact}>
             <Text style={styles.contactTitle}>Questions about this document?</Text>
-            <Text style={styles.paragraph}>Email support@techlabs.co.ke and our team will respond within one business day.</Text>
-            <Text style={styles.contactFootnote}>TECHLABS FINTECH · SCAN. PAY. TRACK. · Powered by TechLabs.</Text>
+            <Text style={styles.paragraph}>Email support@paynasi.co.ke and our team will respond within one business day.</Text>
+            <Text style={styles.contactFootnote}>PAYNASI · SCAN. PAY. TRACK. · Designed by Linnus Gitonga.</Text>
           </Card>
         </View>
       </ScrollView>

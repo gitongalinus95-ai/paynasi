@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   ArrowRight, BarChart3, CheckCircle2, CircleSlash, Clock, Coffee, FlaskConical, Play,
@@ -31,6 +31,7 @@ export default function DemoModeScreen() {
     <SiteShell>
       <ScrollView>
         <View style={styles.hero}>
+          <Image source={require('../assets/images/backgrounds/login.jpg')} style={styles.heroBg} resizeMode="cover" />
           <View style={styles.heroInner}>
             <View style={styles.heroLeft}>
               <Badge label="DEMO MODE · NO REAL MONEY" tone="demo" />
@@ -148,6 +149,7 @@ export default function DemoModeScreen() {
 
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.navy2, borderBottomWidth: 1, borderBottomColor: colors.borderSoft },
+  heroBg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.16 },
   heroInner: {
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 48,
     flexDirection: 'row', flexWrap: 'wrap', gap: 40, alignItems: 'center',

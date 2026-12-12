@@ -35,7 +35,7 @@ function triggerDownload(filename: string, href: string) {
 export async function downloadQrPng(qr: QrCode, vendor: Vendor, destination?: Destination | null) {
   if (!isWeb) return;
   const dataUrl = await qrDataUrl(qrDisplayValue(qr), qr.branding.fg, qr.branding.bg, 1000);
-  triggerDownload(`techlabs-${slug(vendor.businessName)}-${qr.merchantRef}.png`, dataUrl);
+  triggerDownload(`paynasi-${slug(vendor.businessName)}-${qr.merchantRef}.png`, dataUrl);
 }
 
 function slug(s: string): string {
@@ -84,10 +84,10 @@ export async function downloadQrPdf(
   doc.setDrawColor(...hexToRgb('#1D3A58'));
   doc.roundedRect(10, 10, w - 20, h - 20, 6, 6, 'S');
 
-  doc.setTextColor(...hexToRgb('#3DFFA2'));
+  doc.setTextColor(...hexToRgb('#22C55E'));
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.text('TECHLABS FINTECH', w / 2, 25, { align: 'center' });
+  doc.text('PAYNASI', w / 2, 25, { align: 'center' });
   doc.setTextColor(...hexToRgb('#8FA9C0'));
   doc.setFontSize(8);
   doc.text('SCAN. PAY. TRACK.', w / 2, 31, { align: 'center' });
@@ -104,7 +104,7 @@ export async function downloadQrPdf(
   doc.addImage(dataUrl, 'PNG', (w - qrSize) / 2, qrY, qrSize, qrSize);
 
   const lineY = qrY + qrSize + 14;
-  doc.setTextColor(...hexToRgb('#3DFFA2'));
+  doc.setTextColor(...hexToRgb('#22C55E'));
   doc.setFontSize(format === 'a5' ? 13 : 16);
   doc.text(qr.branding.caption || 'Scan to pay', w / 2, lineY, { align: 'center' });
   doc.setTextColor(...hexToRgb('#EAF2FA'));
@@ -116,7 +116,7 @@ export async function downloadQrPdf(
   doc.text(`Merchant ref: ${qr.merchantRef}`, w / 2, lineY + 15, { align: 'center' });
   doc.text('Pay using your own M-Pesa app. We never ask for your PIN.', w / 2, h - 30, { align: 'center', maxWidth: w - 40 });
   doc.text(payUrl(qr.merchantRef).replace(/^https?:\/\//, ''), w / 2, h - 24, { align: 'center' });
-  doc.text('TECHLABS FINTECH is not a payment processor or money-holding intermediary.', w / 2, h - 18, {
+  doc.text('PAYNASI is not a payment processor or money-holding intermediary.', w / 2, h - 18, {
     align: 'center', maxWidth: w - 40,
   });
 
@@ -126,7 +126,7 @@ export async function downloadQrPdf(
     doc.text('DEMO', w / 2, h / 2 + 5, { align: 'center' });
   }
 
-  doc.save(`techlabs-${slug(vendor.businessName)}-${qr.merchantRef}-${format}.pdf`);
+  doc.save(`paynasi-${slug(vendor.businessName)}-${qr.merchantRef}-${format}.pdf`);
 }
 
 const escapeHtml = (s: string) =>
@@ -178,17 +178,17 @@ export async function printQrPoster(
   * { box-sizing: border-box; }
   body { margin:0; font-family: 'Helvetica Neue', Arial, sans-serif; background:#fff; color:#071324; }
   .poster { width:100%; min-height:100vh; padding: 8mm; display:flex; flex-direction:column; background:linear-gradient(160deg,#040B16 0%,#0B1B30 55%,#102541 100%); color:#EAF2FA; position:relative; overflow:hidden; }
-  .poster:before { content:''; position:absolute; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(61,255,162,0.18), transparent 70%); top:-120px; right:-90px; }
+  .poster:before { content:''; position:absolute; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(34,197,94,0.18), transparent 70%); top:-120px; right:-90px; }
   .top { display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2; }
   .brand { font-weight:900; letter-spacing:0.5px; font-size:13px; }
-  .brand span { color:#3DFFA2; }
+  .brand span { color:#22C55E; }
   .tag { color:#8FA9C0; font-size:8px; letter-spacing:3px; margin-top:3px; font-weight:700; }
   .demo { background:#FFC857; color:#231A03; font-weight:900; padding:5px 12px; border-radius:99px; font-size:10px; letter-spacing:2px; }
   .body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2; padding: 4mm 0; }
   .logo { font-size: 42px; line-height:1; margin-bottom: 4mm; }
   h1 { font-size: ${size === 'Counter' ? '22px' : '30px'}; margin:0 0 2mm; letter-spacing:-0.5px; }
-  .caption { color:#3DFFA2; font-size: ${size === 'Counter' ? '13px' : '17px'}; font-weight:800; margin-bottom: 5mm; }
-  .qr-wrap { background:#fff; padding:10px; border-radius:14px; box-shadow: 0 0 0 6px rgba(61,255,162,0.12); }
+  .caption { color:#22C55E; font-size: ${size === 'Counter' ? '13px' : '17px'}; font-weight:800; margin-bottom: 5mm; }
+  .qr-wrap { background:#fff; padding:10px; border-radius:14px; box-shadow: 0 0 0 6px rgba(34,197,94,0.12); }
   .qr-wrap img { width: ${size === 'Counter' ? '125px' : size === 'A5' ? '170px' : '240px'}; height:auto; display:block; }
   .pay { margin-top:6mm; font-size:${size === 'Counter' ? '13px' : '16px'}; font-weight:800; }
   .ref { color:#8FA9C0; font-size:10px; margin-top:2mm; letter-spacing:1px; }
@@ -199,7 +199,7 @@ export async function printQrPoster(
 </style></head><body>
 <div class="poster">
   <div class="top">
-    <div><div class="brand">TECHLABS <span>FINTECH</span></div><div class="tag">SCAN. PAY. TRACK.</div></div>
+    <div><div class="brand">PAYNASI <span>FINTECH</span></div><div class="tag">SCAN. PAY. TRACK.</div></div>
     ${demo ? '<div class="demo">DEMO</div>' : ''}
   </div>
   <div class="body">
@@ -212,7 +212,7 @@ export async function printQrPoster(
     <div class="how">Open your M-Pesa app or SIM toolkit, choose the method above, enter the amount and confirm with your M-Pesa PIN on your own phone.</div>
   </div>
   <div class="foot">
-    <b>Never share your M-Pesa PIN.</b> TECHLABS FINTECH only displays merchant payment details.
+    <b>Never share your M-Pesa PIN.</b> PAYNASI only displays merchant payment details.
     It does not process payments, hold funds or verify transactions with Safaricom.
     Pay directly to the merchant's M-Pesa number. ${demo ? 'Sample data — no money moves.' : ''}
   </div>
@@ -239,16 +239,16 @@ export function exportTransactionsExcel(
       <td>${escapeHtml(t.source)}</td>
     </tr>`).join('');
   const html = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8" />
-  <style>table{border-collapse:collapse;font-family:Arial}th,td{border:1px solid #c8d3dd;padding:6px 10px;font-size:12px}th{background:#040B16;color:#3DFFA2}</style></head>
+  <style>table{border-collapse:collapse;font-family:Arial}th,td{border:1px solid #c8d3dd;padding:6px 10px;font-size:12px}th{background:#040B16;color:#22C55E}</style></head>
   <body>
     <h2>${escapeHtml(vendor.businessName)} — Payment Records (${escapeHtml(modeLabel)})</h2>
-    <p>Exported ${escapeHtml(formatDateTime(new Date().toISOString()))} · TECHLABS FINTECH · Merchant verification only, not Safaricom verification.</p>
+    <p>Exported ${escapeHtml(formatDateTime(new Date().toISOString()))} · PAYNASI · Merchant verification only, not Safaricom verification.</p>
     <table><thead><tr><th>Transaction code</th><th>Date</th><th>Amount (KES)</th><th>Method</th><th>Customer reference</th><th>Description</th><th>Status</th><th>Source</th></tr></thead>
     <tbody>${rows}</tbody></table>
   </body></html>`;
   const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  triggerDownload(`techlabs-${slug(vendor.businessName)}-${modeLabel.toLowerCase()}-records.xls`, url);
+  triggerDownload(`paynasi-${slug(vendor.businessName)}-${modeLabel.toLowerCase()}-records.xls`, url);
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
 
@@ -262,7 +262,7 @@ export function exportTransactionsCsv(transactions: Transaction[], vendor: Vendo
   const csv = ['\uFEFF' + header.join(','), ...lines].join('\r\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  triggerDownload(`techlabs-${slug(vendor.businessName)}-records.csv`, url);
+  triggerDownload(`paynasi-${slug(vendor.businessName)}-records.csv`, url);
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
 
@@ -279,10 +279,10 @@ export async function exportTransactionsPdf(
 
   doc.setFillColor(...hexToRgb('#040B16'));
   doc.rect(0, 0, w, 34, 'F');
-  doc.setTextColor(...hexToRgb('#3DFFA2'));
+  doc.setTextColor(...hexToRgb('#22C55E'));
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(17);
-  doc.text('TECHLABS FINTECH', 14, 15);
+  doc.text('PAYNASI', 14, 15);
   doc.setTextColor(...hexToRgb('#8FA9C0'));
   doc.setFontSize(8);
   doc.text('SCAN. PAY. TRACK.', 14, 21);
@@ -326,7 +326,7 @@ export async function exportTransactionsPdf(
 
   doc.setFillColor(...hexToRgb('#040B16'));
   doc.rect(14, y, w - 28, 8, 'F');
-  doc.setTextColor(...hexToRgb('#3DFFA2'));
+  doc.setTextColor(...hexToRgb('#22C55E'));
   doc.setFontSize(8);
   cols.forEach((c) => doc.text(c.label, c.x + 2, y + 5.3));
   y += 8;
@@ -358,11 +358,11 @@ export async function exportTransactionsPdf(
   doc.setFontSize(7.5);
   doc.setTextColor(120, 132, 145);
   doc.text(
-    'TECHLABS FINTECH is not a payment processor, wallet, bank or money-holding intermediary. Records are entered by the merchant.',
+    'PAYNASI is not a payment processor, wallet, bank or money-holding intermediary. Records are entered by the merchant.',
     14, y, { maxWidth: w - 28 },
   );
   doc.text('Status "Verified by merchant" means the merchant checked official M-Pesa records. It is not independent Safaricom verification.', 14, y + 6, { maxWidth: w - 28 });
-  doc.save(`techlabs-${slug(vendor.businessName)}-${modeLabel.toLowerCase()}-records.pdf`);
+  doc.save(`paynasi-${slug(vendor.businessName)}-${modeLabel.toLowerCase()}-records.pdf`);
 }
 
 export function printDemoReceipt(info: {
@@ -380,7 +380,7 @@ export function printDemoReceipt(info: {
   body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;margin:0;padding:30px;color:#0B1B30;}
   .receipt{max-width:420px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #d8e0e7;position:relative;}
   .head{background:#040B16;color:#fff;padding:22px 24px;}
-  .brand{font-size:12px;font-weight:900;letter-spacing:.5px}.brand span{color:#3DFFA2}
+  .brand{font-size:12px;font-weight:900;letter-spacing:.5px}.brand span{color:#22C55E}
   .tag{color:#8FA9C0;font-size:8px;letter-spacing:3px;margin-top:3px;font-weight:700}
   .watermark{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);color:rgba(255,200,87,0.42);font-size:74px;font-weight:900;letter-spacing:6px;pointer-events:none;}
   .body{padding:24px;position:relative;}
@@ -393,7 +393,7 @@ export function printDemoReceipt(info: {
   .foot{padding:14px 24px 22px;color:#8a99a7;font-size:9px;line-height:1.6;text-align:center}
 </style></head><body>
 <div class="receipt">
-  <div class="head"><div class="brand">TECHLABS <span>FINTECH</span></div><div class="tag">SCAN. PAY. TRACK.</div></div>
+  <div class="head"><div class="brand">PAYNASI <span>FINTECH</span></div><div class="tag">SCAN. PAY. TRACK.</div></div>
   <div class="body">
     <div class="watermark">DEMO</div>
     <div class="merchant">${escapeHtml(info.vendor.businessName)}</div>
@@ -404,9 +404,9 @@ export function printDemoReceipt(info: {
     <div class="row"><span>Payment method</span><span>${escapeHtml(info.method)}</span></div>
     <div class="row"><span>Destination</span><span>${escapeHtml(info.number)}</span></div>
     <div class="row"><span>Date</span><span>${escapeHtml(info.date)}</span></div>
-    <div class="note"><b>DEMO RECEIPT — no real money moved.</b> This receipt was generated by the TECHLABS FINTECH demo environment. It is not proof of payment and cannot be used as a real M-Pesa confirmation.</div>
+    <div class="note"><b>DEMO RECEIPT — no real money moved.</b> This receipt was generated by the PAYNASI demo environment. It is not proof of payment and cannot be used as a real M-Pesa confirmation.</div>
   </div>
-  <div class="foot">TECHLABS FINTECH is not a payment processor, wallet or money-holding intermediary. Printed from the demo environment.</div>
+  <div class="foot">PAYNASI is not a payment processor, wallet or money-holding intermediary. Printed from the demo environment.</div>
 </div>
 </body></html>`;
   printHtml(html);

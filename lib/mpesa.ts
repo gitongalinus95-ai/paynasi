@@ -3,7 +3,7 @@ import { Linking, Platform } from 'react-native';
 // M-Pesa does not publish an official public deep-link/URL scheme. These are
 // best-effort known variants used only to hand the customer over to the M-Pesa
 // app on their own phone. If nothing opens, we fall back to USSD (*334#) or
-// clear manual instructions. TECHLABS FINTECH never processes the payment and
+// clear manual instructions. PAYNASI never processes the payment and
 // never sees the customer's PIN.
 
 const MPESA_ANDROID_PACKAGE = 'com.safaricom.mpesa.lifestyle';

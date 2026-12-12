@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "TECHLABS FINTECH",
-    "slug": "techlabs-fintech",
+    "name": "PAYNASI",
+    "slug": "paynasi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "techlabsfintech",
+    "scheme": "paynasi",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
@@ -15,7 +15,7 @@
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/images/favicon.png",
-      "name": "TECHLABS FINTECH"
+      "name": "PAYNASI"
     },
     "plugins": [
       "expo-router",

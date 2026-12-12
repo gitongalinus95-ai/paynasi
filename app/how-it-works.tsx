@@ -13,8 +13,8 @@ import { SectionHeading } from '@/components/ui/Section';
 import { colors, font, maxWidth, radius, spacing } from '@/constants/theme';
 
 const FAQS = [
-  { q: 'What exactly is inside the QR code?', a: 'Your business name, payment method, Till/PayBill/Pochi number, account reference where applicable, a unique merchant reference and a link to your TechLabs customer payment page. Scanning opens that page in the customer\'s browser.' },
-  { q: 'Does TechLabs hold or move money?', a: 'No. TechLabs is not a wallet, payment processor, bank or money-holding intermediary. Customers pay directly into your existing M-Pesa destination. We simply display your payment details and store records you enter.' },
+  { q: 'What exactly is inside the QR code?', a: 'Your business name, payment method, Till/PayBill/Pochi number, account reference where applicable, a unique merchant reference and a link to your Paynasi customer payment page. Scanning opens that page in the customer\'s browser.' },
+  { q: 'Does Paynasi hold or move money?', a: 'No. Paynasi is not a wallet, payment processor, bank or money-holding intermediary. Customers pay directly into your existing M-Pesa destination. We simply display your payment details and store records you enter.' },
   { q: 'Do you confirm payments with Safaricom?', a: 'No. We do not integrate Daraja or any Safaricom API. You record transactions manually and mark them verified after checking your official M-Pesa messages or statement. That is merchant verification, not Safaricom verification.' },
   { q: 'Can a customer\'s PIN be captured?', a: 'Never. No page asks for a PIN. Customers confirm payments inside their own M-Pesa app or SIM toolkit. If anyone requests a PIN on our behalf, treat it as fraud.' },
   { q: 'How are real and demo separated?', a: 'Every vendor, destination, QR code, transaction and ticket is tagged as real or demo. Dashboards and the admin console filter by environment, so demo presentations never contaminate real business records.' },
@@ -33,7 +33,7 @@ export default function HowItWorksScreen() {
           <Badge label="HOW IT WORKS" tone="neon" dot />
           <Text style={styles.title}>Scan. Pay. Track. Without touching your M-Pesa setup.</Text>
           <Text style={styles.sub}>
-            TECHLABS FINTECH turns the payment numbers you already have into scannable, branded QR codes — then gives you a
+            PAYNASI turns the payment numbers you already have into scannable, branded QR codes — then gives you a
             clean way to record and reconcile what comes in.
           </Text>
           <View style={[styles.heroActions, { flexDirection: desktop ? 'row' : 'column' }]}>
@@ -156,7 +156,7 @@ export default function HowItWorksScreen() {
             <ShieldCheck color={colors.neon} size={20} />
             <Text style={styles.honestyText}>
               "Verified by merchant" means you verified it yourself against your official M-Pesa messages or statement.
-              It is not independent Safaricom verification. TECHLABS FINTECH does not connect to Safaricom Daraja APIs,
+              It is not independent Safaricom verification. PAYNASI does not connect to Safaricom Daraja APIs,
               does not request API credentials and does not automatically confirm payments.
             </Text>
           </View>
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   section: { maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 36 },
   steps: { gap: spacing.lg },
   stepCard: { flex: 1, minWidth: 230, gap: 9, position: 'relative', overflow: 'hidden' },
-  stepN: { position: 'absolute', top: 10, right: 16, color: 'rgba(61,255,162,0.16)', fontSize: 42, fontWeight: font.black },
+  stepN: { position: 'absolute', top: 10, right: 16, color: 'rgba(34,197,94,0.16)', fontSize: 42, fontWeight: font.black },
   iconBox: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.neonSoft, borderWidth: 1, borderColor: colors.neonBorder, alignItems: 'center', justifyContent: 'center' },
   cardTitle: { color: colors.white, fontSize: 15, fontWeight: font.bold },
   cardText: { color: colors.muted, fontSize: 12, lineHeight: 19 },

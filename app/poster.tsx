@@ -138,7 +138,7 @@ function PosterContent() {
           >
             <View style={styles.posterTop}>
               <View>
-                <Text style={styles.posterBrand}>TECHLABS <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
+                <Text style={styles.posterBrand}>PAYNASI <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
                 <Text style={styles.posterTag}>SCAN. PAY. TRACK.</Text>
               </View>
               {selected.mode === 'demo' ? <View style={styles.demoChip}><Text style={styles.demoChipText}>DEMO</Text></View> : null}
@@ -157,7 +157,7 @@ function PosterContent() {
             </View>
 
             <Text style={styles.posterFoot}>
-              <Text style={{ color: colors.muted, fontWeight: font.bold }}>Never share your M-Pesa PIN.</Text> TECHLABS FINTECH only displays merchant payment details and does not process payments or hold funds.
+              <Text style={{ color: colors.muted, fontWeight: font.bold }}>Never share your M-Pesa PIN.</Text> PAYNASI only displays merchant payment details and does not process payments or hold funds.
             </Text>
           </LinearGradient>
         </View>

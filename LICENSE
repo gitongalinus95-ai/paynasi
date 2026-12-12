@@ -1,0 +1,51 @@
+PAYNASI PROPRIETARY LICENCE
+===========================
+
+Copyright (c) 2026 PAYNASI — Linnus Gitonga. All rights reserved.
+
+1. GRANT
+   Subject to this licence, you may use the PAYNASI application ("the Software")
+   to generate M-PESA payment QR codes and to keep payment records for businesses
+   that you own or are expressly authorised to operate.
+
+2. PERMITTED USE
+   You may run, configure and customise the Software for your own business, and
+   print or share the QR codes it generates for your own payment destinations.
+
+3. RESTRICTIONS
+   You may not:
+   (a) resell, sublicense, rent or redistribute the Software as your own product;
+   (b) remove or alter copyright, licence or attribution notices;
+   (c) use the Software to impersonate another business or to facilitate fraud;
+   (d) represent Demo Mode data as evidence of a real payment.
+
+4. NO PAYMENT PROCESSING
+   The Software generates QR codes containing merchant payment information and
+   record-keeping tools only. It is not a payment processor, wallet, bank or
+   money-holding intermediary, does not integrate the Safaricom Daraja API, and
+   never requests or stores customer M-PESA PINs. All payments are made directly
+   to the merchant's existing M-PESA destination.
+
+5. THIRD-PARTY COMPONENTS
+   The Software depends on open-source projects that retain their own licences,
+   including (non-exhaustive):
+     - PesaQR ....................... MIT (c) David Amunga
+     - react-native-qrcode-svg ...... MIT
+     - node-qrcode ("qrcode") ....... MIT
+     - jsPDF ........................ MIT
+     - Lucide ....................... ISC
+     - Expo / React Native .......... MIT
+   Your use of those components is governed by their respective licences.
+
+6. TRADEMARKS
+   M-PESA and Safaricom are trademarks of Safaricom PLC. They are used only to
+   describe the payment method. PAYNASI is not affiliated with, or endorsed by,
+   Safaricom.
+
+7. WARRANTY AND LIABILITY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+8. CONTACT
+   Licensing enquiries: support@paynasi.co.ke · +254 719 197 762

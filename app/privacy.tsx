@@ -6,12 +6,12 @@ export default function PrivacyScreen() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro="This policy explains what personal and business data TECHLABS FINTECH collects, why we collect it, and the choices you have. We handle personal data in line with the Kenya Data Protection Act, 2019."
+      intro="This policy explains what personal and business data PAYNASI collects, why we collect it, and the choices you have. We handle personal data in line with the Kenya Data Protection Act, 2019."
       sections={[
         {
           title: 'Who we are',
           body: [
-            `TECHLABS FINTECH is a product of TechLabs, based in Kenya. For privacy questions, contact our support team at ${CUSTOMER_CARE.email} or call customer care on ${CUSTOMER_CARE.display}.`,
+            `PAYNASI is a product of Paynasi, based in Kenya. For privacy questions, contact our support team at ${CUSTOMER_CARE.email} or call customer care on ${CUSTOMER_CARE.display}.`,
           ],
         },
         {
@@ -70,7 +70,7 @@ export default function PrivacyScreen() {
           title: 'Your rights',
           body: [
             'Under the Kenya Data Protection Act, 2019, you may request access to your personal data, correction of inaccurate data, deletion where applicable, restriction of processing, and portability of data you provided. You may also object to certain processing.',
-            'To exercise a right, email support@techlabs.co.ke. We may need to verify your identity before acting on a request.',
+            'To exercise a right, email support@paynasi.co.ke. We may need to verify your identity before acting on a request.',
           ],
         },
         {

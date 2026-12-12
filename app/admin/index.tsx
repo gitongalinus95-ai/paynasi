@@ -116,7 +116,7 @@ function AdminContent() {
   }, [envVendors, envTx, envQrs]);
 
   const exportAdmin = async () => {
-    const vendor = { businessName: 'TECHLABS Platform', location: 'All vendors', county: env, email: 'admin@techlabs.co.ke' } as Vendor;
+    const vendor = { businessName: 'PAYNASI Platform', location: 'All vendors', county: env, email: 'admin@paynasi.co.ke' } as Vendor;
     await exportTransactionsPdf(filteredTx, vendor, `${env} platform`);
     notify('Platform payment report downloaded.');
   };
@@ -226,7 +226,7 @@ function AdminContent() {
               <Text style={styles.cardTitle}>Platform safeguards</Text>
               {[
                 'No Safaricom Daraja API integration or M-Pesa credentials.',
-                'TechLabs never holds customer funds or operates a wallet.',
+                'Paynasi never holds customer funds or operates a wallet.',
                 'Demo records and receipts are always watermarked DEMO.',
                 'Merchant verification is never labelled as Safaricom verification.',
                 'Customer PINs are never requested anywhere on the platform.',

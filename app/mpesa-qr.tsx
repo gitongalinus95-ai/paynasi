@@ -201,7 +201,7 @@ function MpesaQrContent() {
             <Text style={styles.explainText}>
               This QR uses the official M-PESA scan format (<Text style={styles.mono}>BG|till|amount</Text>,{' '}
               <Text style={styles.mono}>PB|paybill|amount|acc</Text>, <Text style={styles.mono}>SM|phone|amount</Text>).
-              It works with the M-PESA app's built-in scanner — no Daraja API and no keys needed. TECHLABS FINTECH
+              It works with the M-PESA app's built-in scanner — no Daraja API and no keys needed. PAYNASI
               never processes the payment or sees the customer's PIN.
             </Text>
           </View>
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
   toggleTextActive: { color: colors.navy },
   destList: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   destCard: { flex: 1, minWidth: 180, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.navy2, borderWidth: 1, borderColor: colors.borderSoft, borderRadius: radius.md, padding: 12 },
-  destCardActive: { borderColor: colors.neon, backgroundColor: 'rgba(61,255,162,0.06)' },
+  destCardActive: { borderColor: colors.neon, backgroundColor: 'rgba(34,197,94,0.06)' },
   radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   radioActive: { borderColor: colors.neon },
   radioDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.neon },

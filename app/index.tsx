@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import {
   ArrowRight, BadgeCheck, BellOff, CheckCircle2, CircleDollarSign, Download, FileSpreadsheet,
@@ -25,6 +25,11 @@ export default function LandingScreen() {
   return (
     <SiteShell>
       <ScrollView>
+        <Image
+          source={require('../assets/images/backgrounds/onboarding.jpg')}
+          style={styles.pageBg}
+          resizeMode="cover"
+        />
         <View style={styles.heroGlow} />
         <View style={[styles.hero, { flexDirection: desktop ? 'row' : 'column' }]}>
           <View style={styles.heroLeft}>
@@ -37,7 +42,7 @@ export default function LandingScreen() {
               <Text style={{ color: colors.neon }}>scannable payment point.</Text>
             </Text>
             <Text style={styles.heroSub}>
-              TECHLABS FINTECH generates branded QR codes that point customers straight to your existing Till,
+              PAYNASI generates branded QR codes that point customers straight to your existing Till,
               PayBill or Pochi la Biashara destination — then helps you record and reconcile every payment.
               No Daraja API. No API keys. No money held.
             </Text>
@@ -127,7 +132,7 @@ export default function LandingScreen() {
             center
             eyebrow="Built for Kenyan merchants"
             title="Everything you need to get paid by QR"
-            subtitle="From generating your first till QR to reconciling daily collections, TECHLABS FINTECH keeps the whole flow in one clean, mobile-first dashboard."
+            subtitle="From generating your first till QR to reconciling daily collections, PAYNASI keeps the whole flow in one clean, mobile-first dashboard."
           />
           <View style={styles.grid}>
             {[
@@ -223,10 +228,10 @@ export default function LandingScreen() {
           <View style={styles.disclaimerInner}>
             <ShieldCheck color={colors.neon} size={22} />
             <View style={{ flex: 1, gap: 5 }}>
-              <Text style={styles.disclaimerTitle}>What TECHLABS FINTECH is — and is not</Text>
+              <Text style={styles.disclaimerTitle}>What PAYNASI is — and is not</Text>
               <Text style={styles.disclaimerText}>
                 We generate QR codes containing merchant payment information and help merchants keep manual payment records.
-                TechLabs Fintech is not a payment processor, wallet, bank or money-holding intermediary. We do not integrate
+                Paynasi is not a payment processor, wallet, bank or money-holding intermediary. We do not integrate
                 Safaricom Daraja APIs, request M-Pesa credentials, or ask for any customer's M-Pesa PIN. All payments go
                 directly to the vendor's existing Safaricom M-Pesa payment destination.
               </Text>
@@ -256,9 +261,10 @@ function LiveDot() {
 }
 
 const styles = StyleSheet.create({
+  pageBg: { position: 'absolute', top: 0, left: 0, right: 0, height: 900, opacity: 0.05 },
   heroGlow: {
     position: 'absolute', top: -180, right: -100, width: 560, height: 560, borderRadius: 280,
-    backgroundColor: 'rgba(61,255,162,0.09)',
+    backgroundColor: 'rgba(34,197,94,0.09)',
   },
   hero: {
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl,
@@ -328,7 +334,7 @@ const styles = StyleSheet.create({
   checkText: { color: colors.text, fontSize: 13, flexShrink: 1 },
   stepsRow: { gap: spacing.lg },
   stepCard: { flex: 1, gap: 10, minWidth: 280, position: 'relative', overflow: 'hidden' },
-  stepN: { position: 'absolute', top: 12, right: 18, color: 'rgba(61,255,162,0.18)', fontSize: 46, fontWeight: font.black },
+  stepN: { position: 'absolute', top: 12, right: 18, color: 'rgba(34,197,94,0.18)', fontSize: 46, fontWeight: font.black },
   pricingSection: {
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 44,
     borderTopWidth: 1, borderTopColor: colors.borderSoft,

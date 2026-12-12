@@ -9,7 +9,7 @@ import type { Destination, PaymentMethod } from './types';
 //   PayBill:           PB|<paybillNumber>|<amount>|<accountNumber>
 //   Send Money/Pochi:  SM|<phoneNumber>|<amount>
 //
-// TECHLABS FINTECH only generates these codes. It never processes the payment,
+// PAYNASI only generates these codes. It never processes the payment,
 // never holds funds, and never sees the customer's M-PESA PIN.
 
 export type MpesaQrType = 'till' | 'paybill' | 'phone';

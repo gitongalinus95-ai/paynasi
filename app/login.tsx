@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, Linking } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, Linking, ImageBackground } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react-native';
 import { SiteShell } from '@/components/SiteChrome';
@@ -60,9 +60,14 @@ export default function LoginScreen() {
     <SiteShell>
       <ScrollView>
         <View style={[styles.wrap, { flexDirection: desktop ? 'row' : 'column' }]}>
-          <View style={styles.brandPanel}>
+          <ImageBackground
+            source={require('../assets/images/backgrounds/login.jpg')}
+            style={styles.brandPanel}
+            imageStyle={styles.brandPanelImage}
+          >
+            <View style={styles.brandPanelOverlay} />
             <Badge label="MERCHANT PORTAL" tone="neon" dot />
-            <Text style={styles.brandTitle}>Welcome back to TECHLABS FINTECH.</Text>
+            <Text style={styles.brandTitle}>Welcome back to PAYNASI.</Text>
             <Text style={styles.brandSub}>
               Sign in to manage your QR codes, record payments and keep your M-Pesa collections organised.
             </Text>
@@ -87,7 +92,7 @@ export default function LoginScreen() {
                 <Button label="Enter demo mode" variant="demo" size="sm" onPress={quickDemo} />
               </View>
             </View>
-          </View>
+          </ImageBackground>
 
           <Card style={styles.formCard}>
             <View style={styles.toggle}>
@@ -112,7 +117,7 @@ export default function LoginScreen() {
                 required
                 value={email}
                 onChangeText={(t) => { setEmail(t); setError(''); }}
-                placeholder={mode === 'admin' ? 'admin@techlabs.co.ke' : 'you@business.co.ke'}
+                placeholder={mode === 'admin' ? 'admin@paynasi.co.ke' : 'you@business.co.ke'}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoComplete="email"
@@ -143,7 +148,7 @@ export default function LoginScreen() {
             />
 
             <View style={styles.formFoot}>
-              <Text style={styles.footText}>New to TechLabs Fintech?</Text>
+              <Text style={styles.footText}>New to Paynasi?</Text>
               <Link href="/register" asChild>
                 <Pressable><Text style={styles.footLink}>Create a merchant account</Text></Pressable>
               </Link>
@@ -177,7 +182,13 @@ const styles = StyleSheet.create({
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 44,
     gap: 40, alignItems: 'flex-start',
   },
-  brandPanel: { flex: 1, minWidth: 300, gap: 18, maxWidth: 560, paddingTop: 12 },
+  brandPanel: {
+    flex: 1, minWidth: 300, gap: 18, maxWidth: 560, paddingTop: 12,
+    borderRadius: radius.lg, padding: spacing.xl, overflow: 'hidden',
+    borderWidth: 1, borderColor: colors.borderSoft,
+  },
+  brandPanelImage: { borderRadius: radius.lg, opacity: 0.9 },
+  brandPanelOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(4,11,22,0.62)' },
   brandTitle: { color: colors.white, fontSize: 34, lineHeight: 40, fontWeight: font.black, letterSpacing: -0.8 },
   brandSub: { color: colors.muted, fontSize: 14, lineHeight: 22 },
   benefits: { gap: 10 },

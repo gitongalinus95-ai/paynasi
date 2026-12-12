@@ -34,7 +34,7 @@ export default function InstructionsScreen() {
       <ScrollView>
         <View style={styles.hero}>
           <Badge label="PAYMENT INSTRUCTIONS" tone="neon" dot />
-          <Text style={styles.title}>How to pay a TechLabs merchant</Text>
+          <Text style={styles.title}>How to pay a Paynasi merchant</Text>
           <Text style={styles.sub}>
             Scanned a merchant QR? Here are the general steps for each M-Pesa method. The merchant's page always shows
             their exact number — always confirm the business name before paying.
@@ -87,7 +87,7 @@ export default function InstructionsScreen() {
                   <View key={t} style={styles.checkRow}><CheckCircle2 color={colors.neon} size={14} /><Text style={styles.checkText}>{t}</Text></View>
                 ))}
                 <Text style={styles.smallText}>
-                  TECHLABS FINTECH does not confirm payments automatically. The merchant reconciles the transaction against
+                  PAYNASI does not confirm payments automatically. The merchant reconciles the transaction against
                   their own official M-Pesa messages or statement.
                 </Text>
               </Card>
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   section: { maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 30, gap: spacing.lg },
   methodTabs: { gap: spacing.md },
   methodCard: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderSoft, borderRadius: radius.md, padding: spacing.md, minWidth: 230 },
-  methodCardActive: { borderColor: colors.neon, backgroundColor: 'rgba(61,255,162,0.06)' },
+  methodCardActive: { borderColor: colors.neon, backgroundColor: 'rgba(34,197,94,0.06)' },
   methodIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.neonSoft, borderWidth: 1, borderColor: colors.neonBorder, alignItems: 'center', justifyContent: 'center' },
   methodLabel: { color: colors.white, fontSize: 13, fontWeight: font.bold },
   methodBlurb: { color: colors.muted2, fontSize: 10, marginTop: 2, lineHeight: 14 },

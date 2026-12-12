@@ -1,8 +1,8 @@
-# TECHLABS FINTECH
+# PAYNASI
 
 A responsive, web-first **QR payment generation & merchant management platform** for Kenyan businesses. Merchants register, add their M-Pesa payment destinations (Till, PayBill, Pochi la Biashara), generate branded QR posters, and reconcile payments manually. Customers scan a QR to see the merchant's exact M-Pesa details and instructions.
 
-> **No Daraja / M-Pesa API, no API keys, and no money movement.** TECHLABS FINTECH never processes payments, never holds funds, and never asks a customer for their M-Pesa PIN. Customers pay the merchant directly in their own M-Pesa app.
+> **No Daraja / M-Pesa API, no API keys, and no money movement.** PAYNASI never processes payments, never holds funds, and never asks a customer for their M-Pesa PIN. Customers pay the merchant directly in their own M-Pesa app.
 
 ---
 
@@ -34,9 +34,9 @@ Seeded accounts (also exported from `lib/seed.ts`):
 
 | Role | Email | Password |
 |---|---|---|
-| Demo merchant | `demo@techlabs.co.ke` | `SI_SECRET_PASSWORD_7M2D5Q8K` |
+| Demo merchant | `demo@paynasi.co.ke` | `SI_SECRET_PASSWORD_7M2D5Q8K` |
 | Sample real merchant | `accounts@savannahautospares.co.ke` | `SI_SECRET_PASSWORD_RL4V7X9W` |
-| Admin | `admin@techlabs.co.ke` | `SI_SECRET_PASSWORD_ADM1N2C3` |
+| Admin | `admin@paynasi.co.ke` | `SI_SECRET_PASSWORD_ADM1N2C3` |
 
 On the **Login** page you can also enter Demo Mode in one tap without typing a password.
 
@@ -65,6 +65,7 @@ The active environment is shown in the dashboard header and highlighted with a b
 | `/profile` | Business profile, destinations CRUD, plans |
 | `/pay/[ref]` | Customer scan page + demo simulation |
 | `/instructions` | Payment instructions per method |
+| `/licenses` | Licences, platform protocols and third-party attributions |
 | `/support` | Support tickets + FAQ |
 | `/terms` · `/privacy` | Legal pages |
 | `/admin` | Admin dashboard (overview, vendors, QRs, payments, subscriptions, support) |
@@ -114,6 +115,22 @@ This preview build is self-contained and persists to device/browser storage, so 
 
 ## Security notes
 
-- Never enter or share an M-Pesa PIN on any TECHLABS page.
+- Never enter or share an M-Pesa PIN on any PAYNASI page.
 - Payment records are merchant reconciliation records, not gateway confirmations.
 - Secrets belong in `.env` (see `.env.example`); none are required for this build.
+
+## Licence & protocols
+
+PAYNASI is proprietary software © 2026 PAYNASI / Linnus Gitonga. See [`LICENSE`](LICENSE) for the
+full application licence. The in-app **Licences & protocols** page (`/licenses`) documents:
+
+- the PAYNASI proprietary licence and what it covers,
+- the Payment Safety, Data Handling, Merchant Verification and Acceptable Use protocols,
+- third-party open-source licences (PesaQR MIT, react-native-qrcode-svg, qrcode, jsPDF, Lucide, Expo).
+
+M-PESA and Safaricom are trademarks of Safaricom PLC; they are referenced only to describe the
+payment method. PAYNASI is not affiliated with or endorsed by Safaricom.
+
+---
+
+Designed by **Linnus Gitonga**.

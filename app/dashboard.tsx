@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderSoft,
     borderRadius: radius.lg, padding: spacing.lg,
   },
-  hubCardPrimary: { borderColor: colors.neonBorder, backgroundColor: 'rgba(61,255,162,0.05)' },
+  hubCardPrimary: { borderColor: colors.neonBorder, backgroundColor: 'rgba(34,197,94,0.05)' },
   quickIcon: {
     width: 38, height: 38, borderRadius: 11, backgroundColor: colors.neonSoft,
     borderWidth: 1, borderColor: colors.neonBorder, alignItems: 'center', justifyContent: 'center',

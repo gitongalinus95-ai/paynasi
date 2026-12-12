@@ -13,6 +13,7 @@ const NAV = [
   { label: 'Real Mode', href: '/real' },
   { label: 'Demo Mode', href: '/demo' },
   { label: 'How it works', href: '/how-it-works' },
+  { label: 'Licences', href: '/licenses' },
   { label: 'Support', href: '/support' },
 ];
 
@@ -163,6 +164,7 @@ export function SiteFooter() {
             links={[
               ['Terms & conditions', '/terms'],
               ['Privacy policy', '/privacy'],
+              ['Licences & protocols', '/licenses'],
             ]}
             onPress={go}
           />
@@ -170,11 +172,11 @@ export function SiteFooter() {
       </View>
       <View style={styles.footerBottom}>
         <Text style={styles.footerNote}>
-          © {new Date().getFullYear()} TECHLABS FINTECH. All rights reserved. TechLabs Fintech is not a payment
+          © {new Date().getFullYear()} PAYNASI. All rights reserved. Paynasi is not a payment
           processor, wallet, bank or money-holding intermediary. All payments go directly to the merchant's
           existing Safaricom M-Pesa destination.
         </Text>
-        <Text style={styles.powered}>Powered by TechLabs</Text>
+        <Text style={styles.powered}>Designed by Linnus Gitonga</Text>
       </View>
     </View>
   );

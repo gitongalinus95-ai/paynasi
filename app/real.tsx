@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   ArrowRight, BadgeCheck, Building2, CheckCircle2, ClipboardCheck, Download, FileText,
@@ -28,6 +28,7 @@ export default function RealModeScreen() {
     <SiteShell>
       <ScrollView>
         <View style={styles.hero}>
+          <Image source={require('../assets/images/backgrounds/login.jpg')} style={styles.heroBg} resizeMode="cover" />
           <View style={styles.heroInner}>
             <View style={styles.heroLeft}>
               <Badge label="REAL MODE" tone="neon" dot />
@@ -59,7 +60,7 @@ export default function RealModeScreen() {
 
             <Card style={styles.posterPreview}>
               <View style={styles.posterTop}>
-                <Text style={styles.posterBrand}>TECHLABS <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
+                <Text style={styles.posterBrand}>PAYNASI <Text style={{ color: colors.neon }}>FINTECH</Text></Text>
                 <Badge label="PRINT READY" tone="neon" />
               </View>
               <View style={styles.posterBody}>
@@ -137,7 +138,7 @@ export default function RealModeScreen() {
                 <Badge label="HONEST RECONCILIATION" tone="blue" />
                 <Text style={styles.reconcileTitle}>You stay in control of verification</Text>
                 <Text style={styles.reconcileText}>
-                  TECHLABS FINTECH does not connect to Safaricom to confirm payments. Record the transaction code from
+                  PAYNASI does not connect to Safaricom to confirm payments. Record the transaction code from
                   the customer's M-Pesa SMS, then mark it as “Verified by merchant” only after you check your official
                   M-Pesa message or statement. That status is your own reconciliation — not independent Safaricom verification.
                 </Text>
@@ -148,7 +149,7 @@ export default function RealModeScreen() {
                 </View>
               </View>
               <View style={styles.reconcileStat}>
-                <Text style={styles.reconcileStatLabel}>Funds held by TechLabs</Text>
+                <Text style={styles.reconcileStatLabel}>Funds held by Paynasi</Text>
                 <Text style={styles.reconcileStatValue}>KES 0</Text>
                 <Text style={styles.reconcileStatSub}>Every shilling settles directly to your own M-Pesa destination.</Text>
               </View>
@@ -175,6 +176,7 @@ function flexDirection(desktop: boolean) {
 
 const styles = StyleSheet.create({
   hero: { borderBottomWidth: 1, borderBottomColor: colors.borderSoft, backgroundColor: colors.navy2 },
+  heroBg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.16 },
   heroInner: {
     maxWidth, width: '100%', alignSelf: 'center', paddingHorizontal: spacing.xl, paddingVertical: 48,
     flexDirection: 'row', flexWrap: 'wrap', gap: 40, alignItems: 'center',

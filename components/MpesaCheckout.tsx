@@ -168,7 +168,7 @@ export function MpesaCheckout({
           <Text style={styles.safetyText}>
             {isDemo
               ? 'DEMO journey — a simulated receipt is generated and no real money moves.'
-              : 'You confirm with your M-Pesa PIN inside the M-Pesa app. TechLabs never asks for your PIN.'}
+              : 'You confirm with your M-Pesa PIN inside the M-Pesa app. Paynasi never asks for your PIN.'}
           </Text>
         </View>
       </View>
@@ -201,7 +201,7 @@ export function MpesaCheckout({
 
           <Pressable style={styles.chooseOption} onPress={runUssd}>
             <View style={[styles.chooseIcon, { backgroundColor: '#102541', borderWidth: 1, borderColor: '#1D3A58' }]}>
-              <Phone color="#3DFFA2" size={20} />
+              <Phone color="#22C55E" size={20} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.chooseTitle}>Dial *334# on this phone</Text>

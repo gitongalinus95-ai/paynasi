@@ -12,7 +12,7 @@ export function Logo({ compact, light }: { compact?: boolean; light?: boolean })
       {!compact ? (
         <View>
           <Text style={[styles.brand, light && { color: colors.navy }]}>
-            TECHLABS <Text style={{ color: colors.neonDim }}>FINTECH</Text>
+            PAY<Text style={{ color: colors.neon }}>NASI</Text>
           </Text>
           <Text style={styles.tag}>SCAN. PAY. TRACK.</Text>
         </View>

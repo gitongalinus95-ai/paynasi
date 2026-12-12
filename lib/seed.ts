@@ -4,8 +4,8 @@ import { seedPayload } from './qr';
 
 const now = new Date().toISOString();
 
-export const DEMO_CREDENTIALS = { email: 'demo@techlabs.co.ke', password: 'SI_SECRET_PASSWORD_7M2D5Q8K' };
-export const ADMIN_CREDENTIALS = { email: 'admin@techlabs.co.ke', password: 'SI_SECRET_PASSWORD_ADM1N2C3' };
+export const DEMO_CREDENTIALS = { email: 'demo@paynasi.co.ke', password: 'SI_SECRET_PASSWORD_7M2D5Q8K' };
+export const ADMIN_CREDENTIALS = { email: 'admin@paynasi.co.ke', password: 'SI_SECRET_PASSWORD_ADM1N2C3' };
 export const SAMPLE_REAL_CREDENTIALS = { email: 'accounts@savannahautospares.co.ke', password: 'SI_SECRET_PASSWORD_RL4V7X9W' };
 
 
@@ -15,7 +15,7 @@ const demoVendor: Vendor = {
   fullName: 'Njeri Kamau',
   businessName: "Mama Njeri's Kitchen",
   phone: '0712 345 678',
-  email: 'demo@techlabs.co.ke',
+  email: 'demo@paynasi.co.ke',
   password: DEMO_CREDENTIALS.password,
   location: 'Ngara Market, Stall 24',
   county: 'Nairobi',
@@ -271,7 +271,7 @@ const tickets: SupportTicket[] = [
     vendorId: 'v_demo',
     mode: 'demo',
     name: "Njeri Kamau",
-    email: 'demo@techlabs.co.ke',
+    email: 'demo@paynasi.co.ke',
     subject: 'How do I reconcile demo payments?',
     message: 'Testing the demo mode for an investor pitch. How do I mark a demo payment as verified?',
     status: 'open',

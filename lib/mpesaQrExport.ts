@@ -84,7 +84,7 @@ export async function downloadMpesaQrPdf(payload: string, meta: MpesaQrMeta, for
   doc.setFontSize(8.5);
   doc.text('Open the M-PESA app, tap Scan QR, and point at this code.', w / 2, y + 12, { align: 'center', maxWidth: w - 40 });
   doc.text('You confirm with your M-PESA PIN inside the M-PESA app.', w / 2, y + 18, { align: 'center', maxWidth: w - 40 });
-  doc.text('TECHLABS FINTECH is not a payment processor and never asks for your PIN.', w / 2, h - 18, {
+  doc.text('PAYNASI is not a payment processor and never asks for your PIN.', w / 2, h - 18, {
     align: 'center', maxWidth: w - 40,
   });
 
@@ -156,7 +156,7 @@ export async function printMpesaQrPoster(
   <div class="line">${escapeHtml(meta.line)}</div>
   ${meta.amountLabel ? `<div class="amt">${escapeHtml(meta.amountLabel)}</div>` : ''}
   <div class="how">Open the M-PESA app on your phone, tap <b>Scan QR</b>, and point it at this code. Confirm the amount with your M-PESA PIN inside the M-PESA app.</div>
-  <div class="foot">Never share your M-PESA PIN. TECHLABS FINTECH only generates the QR code and does not process payments or hold funds.</div>
+  <div class="foot">Never share your M-PESA PIN. PAYNASI only generates the QR code and does not process payments or hold funds.</div>
 </div>
 </body></html>`;
   printHtml(html);

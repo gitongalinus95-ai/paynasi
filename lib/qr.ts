@@ -35,7 +35,7 @@ export interface QrPayloadInput {
 export function buildQrPayload({ vendor, destination, type, merchantRef, baseUrl }: QrPayloadInput): string {
   const url = `${baseUrl ?? getBaseUrl()}${payPath(merchantRef)}`;
   return JSON.stringify({
-    app: 'TECHLABS_FINTECH',
+    app: 'PAYNASI_FINTECH',
     version: 1,
     merchant: vendor.businessName,
     vendorId: vendor.id,
@@ -50,7 +50,7 @@ export function buildQrPayload({ vendor, destination, type, merchantRef, baseUrl
         }
       : null,
     url,
-    note: 'Scan to view merchant M-Pesa payment details. TECHLABS FINTECH does not process payments.',
+    note: 'Scan to view merchant M-Pesa payment details. PAYNASI does not process payments.',
   });
 }
 
@@ -97,7 +97,7 @@ export function ussdFor(type: PaymentMethod | 'general', destination?: Destinati
 
 export function seedPayload(vendor: Vendor, type: PaymentMethod, number: string, accountRef: string | null, merchantRef: string): string {
   return JSON.stringify({
-    app: 'TECHLABS_FINTECH',
+    app: 'PAYNASI_FINTECH',
     version: 1,
     merchant: vendor.businessName,
     vendorId: vendor.id,
@@ -105,7 +105,7 @@ export function seedPayload(vendor: Vendor, type: PaymentMethod, number: string,
     method: type,
     destination: { type, number, accountRef, businessName: vendor.businessName },
     url: `/pay/${merchantRef}`,
-    note: 'Scan to view merchant M-Pesa payment details. TECHLABS FINTECH does not process payments.',
+    note: 'Scan to view merchant M-Pesa payment details. PAYNASI does not process payments.',
   });
 }
 

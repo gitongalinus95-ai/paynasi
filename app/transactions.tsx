@@ -200,7 +200,7 @@ function TransactionsContent() {
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={styles.infoTitle}>Verification is done by you, the merchant</Text>
           <Text style={styles.infoText}>
-            TECHLABS FINTECH does not connect to Safaricom to verify transactions. “Verified by merchant” means you checked
+            PAYNASI does not connect to Safaricom to verify transactions. “Verified by merchant” means you checked
             the customer's transaction code against your official M-Pesa messages or statement. It is not independent Safaricom verification.
             Never ask a customer for their M-Pesa PIN.
           </Text>

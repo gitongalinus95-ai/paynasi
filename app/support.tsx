@@ -13,7 +13,7 @@ import { CUSTOMER_CARE, telHref } from '@/constants/contact';
 import { useApp } from '@/context/AppContext';
 
 const FAQS = [
-  { q: 'Does TECHLABS FINTECH process my M-Pesa payments?', a: 'No. We are not a payment processor, wallet or money-holding intermediary. We generate QR codes containing your merchant payment information. Customers pay directly to your existing Safaricom M-Pesa Till, PayBill or Pochi la Biashara destination.' },
+  { q: 'Does PAYNASI process my M-Pesa payments?', a: 'No. We are not a payment processor, wallet or money-holding intermediary. We generate QR codes containing your merchant payment information. Customers pay directly to your existing Safaricom M-Pesa Till, PayBill or Pochi la Biashara destination.' },
   { q: 'Do I need Safaricom Daraja API credentials?', a: 'No. There is no Daraja integration anywhere on this platform. You only need your own M-Pesa Till number, PayBill number or Pochi phone number, exactly as shown on your M-Pesa statement.' },
   { q: 'Will the dashboard verify payments automatically?', a: 'No. We never claim automatic M-Pesa verification. You record the transaction code from your official M-Pesa messages or statement, then mark it “Verified by merchant”. That is your own reconciliation, not independent Safaricom verification.' },
   { q: 'What is the difference between Real Mode and Demo Mode?', a: 'Real Mode is for genuine businesses and genuine M-Pesa destinations. Demo Mode is a sandbox with sample merchants, simulated payment journeys and DEMO-watermarked receipts. The two environments are kept completely separate.' },
@@ -56,7 +56,7 @@ export default function SupportScreen() {
           <Badge label="SUPPORT" tone="neon" dot />
           <Text style={styles.title}>We're here to help you get paid.</Text>
           <Text style={styles.sub}>
-            Questions about QR codes, payment records, subscriptions or demo presentations? Reach the TechLabs support team.
+            Questions about QR codes, payment records, subscriptions or demo presentations? Reach the Paynasi support team.
           </Text>
           <View style={[styles.contactRow, { flexDirection: desktop ? 'row' : 'column' }]}>
             {[
@@ -140,7 +140,7 @@ export default function SupportScreen() {
               <Card style={styles.alertCard}>
                 <ShieldCheck color={colors.neon} size={18} />
                 <Text style={styles.alertText}>
-                  TECHLABS FINTECH will never call or message you asking for your M-Pesa PIN, OTP or Safaricom credentials.
+                  PAYNASI will never call or message you asking for your M-Pesa PIN, OTP or Safaricom credentials.
                   Payments always go directly to your own M-Pesa destination.
                 </Text>
               </Card>

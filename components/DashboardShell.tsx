@@ -113,7 +113,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                   <ShieldCheck color={colors.blue} size={24} />
                 </View>
                 <Text style={styles.vendorName}>Platform Admin</Text>
-                <Text style={styles.vendorMeta}>TechLabs Fintech</Text>
+                <Text style={styles.vendorMeta}>Paynasi</Text>
               </View>
             )}
 
@@ -136,7 +136,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <View style={styles.sidebarFoot}>
               <View style={styles.secureRow}>
                 <ShieldCheck color={colors.neon} size={14} />
-                <Text style={styles.secureText}>No funds held by TechLabs</Text>
+                <Text style={styles.secureText}>No funds held by Paynasi</Text>
               </View>
               <Text style={styles.sidebarNote}>
                 {isAdmin ? 'Real and demo data are kept separate.' : 'Payments settle directly to your M-Pesa destination.'}
