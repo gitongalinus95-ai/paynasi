@@ -5,7 +5,7 @@ import { seedPayload } from './qr';
 const now = new Date().toISOString();
 
 export const DEMO_CREDENTIALS = { email: 'demo@paynasi.co.ke', password: 'SI_SECRET_PASSWORD_7M2D5Q8K' };
-export const ADMIN_CREDENTIALS = { email: 'admin@paynasi.co.ke', password: 'SI_SECRET_PASSWORD_ADM1N2C3' };
+export const ADMIN_CREDENTIALS = { email: 'admin@paynasi.com', password: 'admin.zite' };
 export const SAMPLE_REAL_CREDENTIALS = { email: 'accounts@savannahautospares.co.ke', password: 'SI_SECRET_PASSWORD_RL4V7X9W' };
 
 
