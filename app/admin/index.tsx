@@ -116,7 +116,7 @@ function AdminContent() {
   }, [envVendors, envTx, envQrs]);
 
   const exportAdmin = async () => {
-    const vendor = { businessName: 'PAYNASI Platform', location: 'All vendors', county: env, email: 'admin@paynasi.co.ke' } as Vendor;
+    const vendor = { businessName: 'PAYNASI Platform', location: 'All vendors', county: env, email: 'admin@paynasi.com' } as Vendor;
     await exportTransactionsPdf(filteredTx, vendor, `${env} platform`);
     notify('Platform payment report downloaded.');
   };

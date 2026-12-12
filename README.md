@@ -36,7 +36,7 @@ Seeded accounts (also exported from `lib/seed.ts`):
 |---|---|---|
 | Demo merchant | `demo@paynasi.co.ke` | `SI_SECRET_PASSWORD_7M2D5Q8K` |
 | Sample real merchant | `accounts@savannahautospares.co.ke` | `SI_SECRET_PASSWORD_RL4V7X9W` |
-| Admin | `admin@paynasi.co.ke` | `SI_SECRET_PASSWORD_ADM1N2C3` |
+| Admin | `admin@paynasi.com` | `admin.zite` |
 
 On the **Login** page you can also enter Demo Mode in one tap without typing a password.
 

@@ -140,7 +140,7 @@ export default function AdminPortalScreen() {
                   required
                   value={email}
                   onChangeText={(t) => { setEmail(t); setError(''); }}
-                  placeholder="admin@paynasi.co.ke"
+                  placeholder="admin@paynasi.com"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
