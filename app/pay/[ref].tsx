@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link, useLocalSearchParams } from 'expo-router';
 import {
   AlertTriangle, ArrowLeft, Check, CheckCircle2, ChevronRight, CircleSlash, Clock3, Copy,
-  Info, Lock, Phone, Printer, QrCode, ShieldCheck, Smartphone, Store, XCircle,
+  Info, Lock, Printer, ShieldCheck, Smartphone, XCircle,
 } from 'lucide-react-native';
 import { colors, font, radius, spacing } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
@@ -11,12 +11,12 @@ import { Logo } from '@/components/ui/Logo';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { MpesaCheckout } from '@/components/MpesaCheckout';
 import { LoadingScreen } from '@/components/Gates';
 import { formatDateTime, formatKES } from '@/lib/format';
 import { instructionsFor, payUrl } from '@/lib/qr';
-import { dialMpesaUssd, MpesaOpenResult, openMpesaApp } from '@/lib/mpesa';
+import { MpesaOpenResult } from '@/lib/mpesa';
 import { copyText } from '@/lib/share';
 import { printDemoReceipt } from '@/lib/exports';
 import { METHOD_LABELS, PaymentMethod, Transaction } from '@/lib/types';
@@ -56,20 +56,6 @@ export default function CustomerPayScreen() {
   const [handoff, setHandoff] = useState<MpesaOpenResult | null>(null);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [simOpen, setSimOpen] = useState(false);
-  const autoTried = useRef(false);
-
-  const qrMode = qr?.mode;
-  useEffect(() => {
-    if (autoTried.current) return;
-    if (!hydrated || !qr || qrMode !== 'real') return;
-    autoTried.current = true;
-    // After scanning a real merchant QR, hand the customer over to the M-Pesa
-    // app on their phone. On desktop this stays on the page (result 'manual').
-    openMpesaApp().then((result) => {
-      setHandoff(result);
-      if (result !== 'manual') setPaidNotice(true);
-    }).catch(() => {});
-  }, [hydrated, qr, qrMode]);
 
   if (!hydrated) {
     return <View style={styles.page}><LoadingScreen /></View>;
@@ -134,21 +120,6 @@ export default function CustomerPayScreen() {
     notify(ok ? 'Payment details copied.' : 'Copy not available — select the text manually.');
   };
 
-  const launchMpesa = async () => {
-    const result = await openMpesaApp();
-    setHandoff(result);
-    setPaidNotice(true);
-    if (result === 'app') notify('Opening the M-Pesa app…');
-    else if (result === 'ussd') notify('Opening your dialler with *334#…');
-    else notify('Open your M-Pesa app or dial *334# to pay this merchant.');
-  };
-
-  const openDialler = async () => {
-    const ok = await dialMpesaUssd();
-    setHandoff('ussd');
-    if (!ok) notify(`Dial ${'*334#'} on your phone to open M-Pesa.`);
-  };
-
   const simulate = (outcome: Outcome) => {
     if (!validAmount) {
       setError('Enter the amount to simulate.');
@@ -195,7 +166,7 @@ export default function CustomerPayScreen() {
           <View style={styles.toast}><Check color={colors.neon} size={15} /><Text style={styles.toastText}>{toast}</Text></View>
         ) : null}
 
-        <View style={[styles.layout, { flexDirection: desktop ? 'row' : 'column' }]}>
+        <View style={[styles.layout, { flexDirection: desktop ? 'row' : 'column-reverse' }]}>
           <View style={styles.leftCol}>
             <Card style={styles.merchantCard}>
               <View style={styles.merchantTop}>
@@ -267,77 +238,39 @@ export default function CustomerPayScreen() {
           </View>
 
           <View style={styles.rightCol}>
-            <Card style={styles.payCard}>
-              <View style={styles.amountHead}>
-                <Text style={styles.sectionTitle}>Enter amount</Text>
-                <Text style={styles.sectionSub}>Pay in Kenyan Shillings</Text>
-              </View>
-              <View style={styles.amountInputWrap}>
-                <Text style={styles.currency}>KES</Text>
-                <Input
-                  value={amount}
-                  onChangeText={(t) => { setAmount(t.replace(/[^0-9.]/g, '')); setError(''); }}
-                  placeholder="0"
-                  keyboardType="decimal-pad"
-                  containerStyle={{ flex: 1 }}
-                  style={{ fontSize: 26, fontWeight: '800', minHeight: 54, paddingVertical: 8 }}
-                />
-              </View>
-              {error ? <Text style={styles.errorInline}>{error}</Text> : null}
-              <View style={styles.quickAmounts}>
-                {[100, 200, 500, 1000, 2500].map((v) => (
-                  <Pressable key={v} style={styles.quickAmount} onPress={() => setAmount(String(v))}>
-                    <Text style={styles.quickAmountText}>{v.toLocaleString()}</Text>
-                  </Pressable>
-                ))}
-              </View>
+            <MpesaCheckout
+              businessName={vendor.businessName}
+              logo={vendor.logo}
+              method={method}
+              number={selected?.number ?? '—'}
+              accountRef={selected?.accountRef ?? null}
+              amount={amount}
+              onAmountChange={(v) => { setAmount(v); setError(''); }}
+              amountValid={validAmount}
+              error={error}
+              isDemo={isDemo}
+              onCopy={copyDetails}
+              onSimulate={() => setSimOpen(true)}
+              onHandoff={(r) => { setHandoff(r); setPaidNotice(true); }}
+              onToast={notify}
+            />
 
-              <Button
-                label={isDemo ? 'Simulate paying this merchant' : 'Pay with M-Pesa app'}
-                size="lg"
-                fullWidth
-                icon={isDemo ? <QrCode color={colors.navy} size={18} /> : <Phone color={colors.navy} size={18} />}
-                onPress={isDemo ? () => setSimOpen(true) : launchMpesa}
-              />
-              {!isDemo ? (
-                <Button label="Open dialler & dial *334#" variant="secondary" fullWidth icon={<Phone color={colors.neon} size={16} />} onPress={openDialler} />
-              ) : null}
-              <Button label="Copy payment details" variant="secondary" fullWidth icon={<Copy color={colors.neon} size={16} />} onPress={copyDetails} />
-
-              {isDemo ? (
-                <View style={styles.demoNote}>
-                  <AlertTriangle color={colors.warning} size={15} />
-                  <Text style={styles.demoNoteText}>
-                    This is a DEMO payment journey. Choose successful, pending, failed or cancelled in the simulator. A DEMO receipt will be generated. No real money moves.
-                  </Text>
-                </View>
-              ) : (
-                <View style={styles.realNote}>
-                  <ShieldCheck color={colors.neon} size={16} />
-                  <Text style={styles.realNoteText}>
-                    After paying, show your M-Pesa confirmation SMS to the merchant. This page does not confirm or verify payments automatically.
-                  </Text>
-                  {paidNotice ? (
-                    <View style={{ gap: 8, marginTop: 6 }}>
-                      <Text style={styles.realNoteStrong}>
-                        {handoff === 'app'
-                          ? `If the M-Pesa app did not open, dial *334# or open it manually, then pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}.`
-                          : handoff === 'ussd'
-                            ? 'Your dialler should now show *334#. Choose the Lipa na M-Pesa option and use the merchant number shown above.'
-                            : `Open your M-Pesa app or dial *334# on your phone, pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}, then share the transaction code with the merchant.`}
-                      </Text>
-                      <Button label="I have paid — show note to merchant" size="sm" variant="secondary" onPress={() => notify('Show your M-Pesa SMS to the merchant so they can record the payment.')} />
-                    </View>
-                  ) : null}
-                </View>
-              )}
-
-              <View style={styles.trustList}>
-                <View style={styles.trustItem}><ShieldCheck color={colors.neon} size={14} /><Text style={styles.trustText}>Direct to merchant M-Pesa</Text></View>
-                <View style={styles.trustItem}><Store color={colors.neon} size={14} /><Text style={styles.trustText}>No wallet or middleman</Text></View>
-                <View style={styles.trustItem}><Lock color={colors.neon} size={14} /><Text style={styles.trustText}>PIN never requested here</Text></View>
-              </View>
-            </Card>
+            {paidNotice && !isDemo ? (
+              <Card style={styles.realNote}>
+                <ShieldCheck color={colors.neon} size={16} />
+                <Text style={styles.realNoteText}>
+                  After paying, show your M-Pesa confirmation SMS to the merchant. This page does not confirm or verify payments automatically.
+                </Text>
+                <Text style={styles.realNoteStrong}>
+                  {handoff === 'app'
+                    ? `If the M-Pesa app did not open, dial *334# or open it manually, then pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}.`
+                    : handoff === 'ussd'
+                      ? 'Your dialler should now show *334#. Choose the Lipa na M-Pesa option and use the merchant number shown above.'
+                      : `Open your M-Pesa app or dial *334# on your phone, pay ${selected ? selected.number : 'the merchant number'}${selected?.type === 'paybill' ? ` (Account ${selected.accountRef ?? '—'})` : ''}${validAmount ? ` · ${formatKES(amt)}` : ''}, then share the transaction code with the merchant.`}
+                </Text>
+                <Button label="I have paid — show note to merchant" size="sm" variant="secondary" onPress={() => notify('Show your M-Pesa SMS to the merchant so they can record the payment.')} />
+              </Card>
+            ) : null}
 
             <Card style={styles.vendorMini}>
               <Text style={styles.vendorMiniTitle}>Paying</Text>
